@@ -1,0 +1,429 @@
+[
+ {
+  "id": "news-cbc-bc",
+  "category": "news",
+  "name": "CBC British Columbia",
+  "url": "https://www.cbc.ca/webfeed/rss/rss-britishcolumbia",
+  "parser": "feed"
+ },
+ {
+  "id": "news-cbc-bc-alt",
+  "category": "news",
+  "name": "Vancouver Sun",
+  "url": "https://vancouversun.com/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "news-tyee",
+  "category": "news",
+  "name": "The Tyee",
+  "url": "https://thetyee.ca/rss/",
+  "parser": "feed"
+ },
+ {
+  "id": "news-ap",
+  "category": "news",
+  "name": "PBS NewsHour",
+  "url": "https://www.pbs.org/newshour/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "news-ap-alt",
+  "category": "news",
+  "name": "NBC News",
+  "url": "https://feeds.nbcnews.com/nbcnews/public/news",
+  "parser": "feed"
+ },
+ {
+  "id": "govdata-ckan-us",
+  "category": "gov-data",
+  "name": "data.gov CKAN Package List",
+  "url": "https://catalog.data.gov/api/3/action/package_list",
+  "parser": "json_api"
+ },
+ {
+  "id": "govdata-toronto",
+  "category": "gov-data",
+  "name": "Toronto Open Data Packages",
+  "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_search?q=transit&rows=5",
+  "parser": "json_api"
+ },
+ {
+  "id": "govdata-dataeuropa",
+  "category": "gov-data",
+  "name": "data.europa.eu Datasets",
+  "url": "https://data.europa.eu/api/hub/search/datasets?limit=5",
+  "parser": "json_api"
+ },
+ {
+  "id": "govdata-datagovuk",
+  "category": "gov-data",
+  "name": "data.gov.uk Packages",
+  "url": "https://data.gov.uk/api/3/action/package_search?q=transport&rows=5",
+  "parser": "json_api"
+ },
+ {
+  "id": "grants-npq",
+  "category": "grants",
+  "name": "Nonprofit Quarterly",
+  "url": "https://nonprofitquarterly.org/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "grants-nserc",
+  "category": "grants",
+  "name": "NSERC News",
+  "url": "https://www.nserc-crsng.gc.ca/_RSS/RSS-Feed_eng.asp",
+  "parser": "feed"
+ },
+ {
+  "id": "grants-sshrc",
+  "category": "grants",
+  "name": "SSHRC News",
+  "url": "https://www.sshrc-crsh.gc.ca/_RSS/RSS-Feed_eng.asp",
+  "parser": "feed"
+ },
+ {
+  "id": "grants-cihr",
+  "category": "grants",
+  "name": "CIHR News",
+  "url": "https://cihr-irsc.gc.ca/e/45378.html",
+  "parser": "text"
+ },
+ {
+  "id": "grants-candid-blog",
+  "category": "grants",
+  "name": "Candid Blog",
+  "url": "https://blog.candid.org/",
+  "parser": "text"
+ },
+ {
+  "id": "grants-pnd",
+  "category": "grants",
+  "name": "Philanthropy News Digest",
+  "url": "https://philanthropynewsdigest.org/news",
+  "parser": "text"
+ },
+ {
+  "id": "grants-devex",
+  "category": "grants",
+  "name": "Devex",
+  "url": "https://www.devex.com/news",
+  "parser": "text"
+ },
+ {
+  "id": "grants-charityvillage",
+  "category": "grants",
+  "name": "CharityVillage News",
+  "url": "https://charityvillage.com/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "grants-philanthropist",
+  "category": "grants",
+  "name": "The Philanthropist",
+  "url": "https://thephilanthropist.ca/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "re-calculatedrisk",
+  "category": "real-estate",
+  "name": "Calculated Risk",
+  "url": "https://www.calculatedriskblog.com/feeds/posts/default",
+  "parser": "feed"
+ },
+ {
+  "id": "re-eyeonhousing",
+  "category": "real-estate",
+  "name": "Eye On Housing",
+  "url": "https://eyeonhousing.org/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "re-strongtowns",
+  "category": "real-estate",
+  "name": "Strong Towns Journal",
+  "url": "https://www.strongtowns.org/journal/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "re-cmhc",
+  "category": "real-estate",
+  "name": "CMHC Newsroom",
+  "url": "https://www.cmhc-schl.gc.ca/en/media-newsroom/news-releases.rss",
+  "parser": "feed"
+ },
+ {
+  "id": "re-nar",
+  "category": "real-estate",
+  "name": "NAR Realtor Magazine",
+  "url": "https://www.nar.realtor/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "re-toronto-star-housing",
+  "category": "real-estate",
+  "name": "Toronto Star Housing",
+  "url": "https://www.thestar.com/content/thestar/feed.RSSManagerServlet.articles.realestate.xml",
+  "parser": "feed"
+ },
+ {
+  "id": "mkt-gcsurplus",
+  "category": "marketplace",
+  "name": "GCSurplus",
+  "url": "https://www.gcsurplus.ca/mn-eng.cfm",
+  "parser": "text"
+ },
+ {
+  "id": "mkt-bcauction",
+  "category": "marketplace",
+  "name": "BC Auction",
+  "url": "https://www.bcauction.ca/",
+  "parser": "text"
+ },
+ {
+  "id": "mkt-couponfollow",
+  "category": "marketplace",
+  "name": "CouponFollow",
+  "url": "https://www.couponfollow.com/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "mkt-gizmodo-deals",
+  "category": "marketplace",
+  "name": "Gizmodo Deals",
+  "url": "https://gizmodo.com/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "mkt-bradsdeals",
+  "category": "marketplace",
+  "name": "Brads Deals Blog",
+  "url": "https://www.bradsdeals.com/blog/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "mkt-dealcatcher",
+  "category": "marketplace",
+  "name": "DealCatcher",
+  "url": "https://www.dealcatcher.com/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "evt-cultch",
+  "category": "events",
+  "name": "The Cultch",
+  "url": "https://thecultch.com/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "evt-balletbc",
+  "category": "events",
+  "name": "Ballet BC",
+  "url": "https://balletbc.com/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "evt-vso",
+  "category": "events",
+  "name": "Vancouver Symphony",
+  "url": "https://www.vancouversymphony.ca/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "evt-nvcl",
+  "category": "events",
+  "name": "North Van City Library",
+  "url": "https://www.nvcl.ca/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "trn-translink-news",
+  "category": "transit",
+  "name": "TransLink News",
+  "url": "https://www.translink.ca/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "trn-transportpolitic",
+  "category": "transit",
+  "name": "The Transport Politic",
+  "url": "https://www.thetransportpolitic.com/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "trn-metro-mag",
+  "category": "transit",
+  "name": "Metro Magazine",
+  "url": "https://www.metro-magazine.com/rss/",
+  "parser": "feed"
+ },
+ {
+  "id": "trn-masstransit",
+  "category": "transit",
+  "name": "Mass Transit Mag",
+  "url": "https://www.masstransitmag.com/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "trn-railwayage",
+  "category": "transit",
+  "name": "Railway Age",
+  "url": "https://www.railwayage.com/rss/",
+  "parser": "feed"
+ },
+ {
+  "id": "trn-bcferries",
+  "category": "transit",
+  "name": "BC Ferries",
+  "url": "https://www.bcferries.com/",
+  "parser": "text"
+ },
+ {
+  "id": "wx-om-ottawa",
+  "category": "weather",
+  "name": "Open-Meteo Ottawa",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.70&current=temperature_2m,weather_code&timezone=America%2FToronto",
+  "parser": "json_api"
+ },
+ {
+  "id": "wx-om-halifax",
+  "category": "weather",
+  "name": "Open-Meteo Halifax",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=44.65&longitude=-63.57&current=temperature_2m,weather_code&timezone=America%2FHalifax",
+  "parser": "json_api"
+ },
+ {
+  "id": "wx-om-edmonton",
+  "category": "weather",
+  "name": "Open-Meteo Edmonton",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=53.55&longitude=-113.49&current=temperature_2m,weather_code&timezone=America%2FEdmonton",
+  "parser": "json_api"
+ },
+ {
+  "id": "wx-om-winnipeg",
+  "category": "weather",
+  "name": "Open-Meteo Winnipeg",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=49.90&longitude=-97.14&current=temperature_2m,weather_code&timezone=America%2FWinnipeg",
+  "parser": "json_api"
+ },
+ {
+  "id": "wx-om-quebec",
+  "category": "weather",
+  "name": "Open-Meteo Quebec City",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=46.81&longitude=-71.21&current=temperature_2m,weather_code&timezone=America%2FToronto",
+  "parser": "json_api"
+ },
+ {
+  "id": "wx-om-whitehorse",
+  "category": "weather",
+  "name": "Open-Meteo Whitehorse",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=60.72&longitude=-135.06&current=temperature_2m,weather_code&timezone=America%2FWhitehorse",
+  "parser": "json_api"
+ },
+ {
+  "id": "leg-slaw",
+  "category": "legal",
+  "name": "Slaw Legal Blog",
+  "url": "https://www.slaw.ca/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "leg-justsecurity",
+  "category": "legal",
+  "name": "Just Security",
+  "url": "https://www.justsecurity.org/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "leg-cippic",
+  "category": "legal",
+  "name": "CIPPIC",
+  "url": "https://cippic.ca/en/news/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "leg-emptywheel",
+  "category": "legal",
+  "name": "emptywheel",
+  "url": "https://www.emptywheel.net/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "job-remoteok",
+  "category": "jobs",
+  "name": "RemoteOK",
+  "url": "https://remoteok.com/remote-jobs.rss",
+  "parser": "feed"
+ },
+ {
+  "id": "job-flexjobs",
+  "category": "jobs",
+  "name": "FlexJobs Articles",
+  "url": "https://www.flexjobs.com/blog/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "job-jobspresso",
+  "category": "jobs",
+  "name": "Jobspresso",
+  "url": "https://jobspresso.co/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "job-smashing",
+  "category": "jobs",
+  "name": "Smashing Jobs",
+  "url": "https://www.smashingmagazine.com/jobs/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "job-dailyremote",
+  "category": "jobs",
+  "name": "DailyRemote",
+  "url": "https://dailyremote.com/remote-jobs.rss",
+  "parser": "feed"
+ },
+ {
+  "id": "job-eluta",
+  "category": "jobs",
+  "name": "Eluta",
+  "url": "https://www.eluta.ca/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "job-startupjobs",
+  "category": "jobs",
+  "name": "Startup Jobs (HN)",
+  "url": "https://hnrss.org/jobs",
+  "parser": "feed"
+ },
+ {
+  "id": "com-reddit-van-old",
+  "category": "community",
+  "name": "r/vancouver (old)",
+  "url": "https://old.reddit.com/r/vancouver/.rss",
+  "parser": "feed"
+ },
+ {
+  "id": "com-citynews",
+  "category": "community",
+  "name": "CityNews Vancouver",
+  "url": "https://www.citynews1130.com/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "com-newwestrecord",
+  "category": "community",
+  "name": "New West Record",
+  "url": "https://www.newwestrecord.ca/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "com-dailyhive",
+  "category": "community",
+  "name": "Daily Hive",
+  "url": "https://dailyhive.com/feed",
+  "parser": "feed"
+ }
+]

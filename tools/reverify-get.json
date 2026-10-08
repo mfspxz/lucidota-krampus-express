@@ -1,0 +1,442 @@
+[
+ {
+  "id": "news-cbc-bc",
+  "url": "https://www.cbc.ca/webfeed/rss/rss-bc",
+  "http": "400",
+  "size": "22",
+  "ctype": "text/plain;charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "news-tyee",
+  "url": "https://thetyee.ca/rss.xml",
+  "http": "404",
+  "size": "81622",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "news-ap",
+  "url": "https://apnews.com/hub/ap-top-news?output=rss",
+  "http": "403",
+  "size": "5579",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "govdata-socrata-catalog",
+  "url": "https://api.us.socrata.com/api/catalog/v1?limit=20",
+  "http": "200",
+  "size": "192326",
+  "ctype": "application/json;charset=utf-8",
+  "ok": true
+ },
+ {
+  "id": "govdata-ckan-us",
+  "url": "https://catalog.data.gov/api/3/action/package_search?q=housing&rows=20",
+  "http": "404",
+  "size": "36",
+  "ctype": "application/json",
+  "ok": false
+ },
+ {
+  "id": "govdata-ckan-vancouver",
+  "url": "https://opendata.vancouver.ca/api/3/action/package_search?q=parks&rows=20",
+  "http": "404",
+  "size": "38377",
+  "ctype": "text/html; charset=utf-8",
+  "ok": false
+ },
+ {
+  "id": "govdata-dataeuropa",
+  "url": "https://data.europa.eu/api/hub/search/datasets?query=&limit=20",
+  "http": "400",
+  "size": "11",
+  "ctype": "",
+  "ok": false
+ },
+ {
+  "id": "grants-candid-blog",
+  "url": "https://blog.candid.org/feed/",
+  "http": "403",
+  "size": "919",
+  "ctype": "text/html",
+  "ok": false
+ },
+ {
+  "id": "grants-pnd",
+  "url": "https://philanthropynewsdigest.org/news/feed",
+  "http": "403",
+  "size": "919",
+  "ctype": "text/html",
+  "ok": false
+ },
+ {
+  "id": "grants-nserc",
+  "url": "https://www.nserc-crsng.gc.ca/rss/rss-eng.asp",
+  "http": "404",
+  "size": "7915",
+  "ctype": "text/html; charset=utf-8",
+  "ok": false
+ },
+ {
+  "id": "grants-grantwatch",
+  "url": "https://www.grantwatch.com/grantnews/feed/",
+  "http": "200",
+  "size": "170583",
+  "ctype": "application/rss+xml; charset=UTF-8",
+  "ok": true
+ },
+ {
+  "id": "grants-devex",
+  "url": "https://www.devex.com/news/feed",
+  "http": "403",
+  "size": "769",
+  "ctype": "text/html;charset=utf-8",
+  "ok": false
+ },
+ {
+  "id": "grants-sshrc",
+  "url": "https://www.sshrc-crsh.gc.ca/rss/rss-eng.aspx",
+  "http": "404",
+  "size": "3758",
+  "ctype": "text/html; charset=utf-8",
+  "ok": false
+ },
+ {
+  "id": "grants-cihr",
+  "url": "https://cihr-irsc.gc.ca/rss/rss_e.xml",
+  "http": "000",
+  "size": "0",
+  "ctype": "",
+  "ok": false
+ },
+ {
+  "id": "re-cmhc",
+  "url": "https://www.cmhc-schl.gc.ca/en/media-newsroom/news-releases",
+  "http": "404",
+  "size": "1245",
+  "ctype": "text/html",
+  "ok": false
+ },
+ {
+  "id": "re-zillow-research",
+  "url": "https://www.zillow.com/research/feed/",
+  "http": "403",
+  "size": "5816",
+  "ctype": "text/html",
+  "ok": false
+ },
+ {
+  "id": "re-redfin-news",
+  "url": "https://www.redfin.com/news/feed/",
+  "http": "403",
+  "size": "919",
+  "ctype": "text/html",
+  "ok": false
+ },
+ {
+  "id": "re-bcrea",
+  "url": "https://www.bcrea.bc.ca/feed/",
+  "http": "200",
+  "size": "72686",
+  "ctype": "application/rss+xml; charset=UTF-8",
+  "ok": true
+ },
+ {
+  "id": "re-strongtowns",
+  "url": "https://www.strongtowns.org/rss.xml",
+  "http": "404",
+  "size": "104567",
+  "ctype": "text/html; charset=utf-8",
+  "ok": false
+ },
+ {
+  "id": "re-vancouver-housing",
+  "url": "https://opendata.vancouver.ca/api/3/action/package_search?q=housing&rows=20",
+  "http": "404",
+  "size": "38377",
+  "ctype": "text/html; charset=utf-8",
+  "ok": false
+ },
+ {
+  "id": "mkt-kinja-deals",
+  "url": "https://kinjadeals.com/rss",
+  "http": "403",
+  "size": "5525",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "mkt-gcsurplus",
+  "url": "https://www.gcsurplus.ca/mn-eng.cfm?snc=wfsav&v=1",
+  "http": "000",
+  "size": "0",
+  "ctype": "",
+  "ok": false
+ },
+ {
+  "id": "mkt-govdeals",
+  "url": "https://www.govdeals.com/index.cfm?fa=Main.AdvSearchResultsNewest",
+  "http": "403",
+  "size": "386",
+  "ctype": "text/html",
+  "ok": false
+ },
+ {
+  "id": "mkt-camel",
+  "url": "https://camelcamelcamel.com/blog/feed",
+  "http": "200",
+  "size": "179929",
+  "ctype": "text/xml; charset=utf-8",
+  "ok": true
+ },
+ {
+  "id": "mkt-bradsdeals",
+  "url": "https://www.bradsdeals.com/rss",
+  "http": "404",
+  "size": "155",
+  "ctype": "application/json",
+  "ok": false
+ },
+ {
+  "id": "evt-sfu",
+  "url": "https://www.sfu.ca/sfunews/stories.feed",
+  "http": "000",
+  "size": "0",
+  "ctype": "",
+  "ok": false
+ },
+ {
+  "id": "evt-vpl",
+  "url": "https://www.vpl.ca/news/feed",
+  "http": "403",
+  "size": "5470",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "evt-vancouver-opera",
+  "url": "https://www.vancouveropera.ca/feed/",
+  "http": "404",
+  "size": "10951",
+  "ctype": "text/html",
+  "ok": false
+ },
+ {
+  "id": "trn-translink-alerts",
+  "url": "https://www.translink.ca/alerts/rss",
+  "http": "404",
+  "size": "1050630",
+  "ctype": "text/html; charset=utf-8",
+  "ok": false
+ },
+ {
+  "id": "trn-transit-cost",
+  "url": "https://transitcosts.com/feed.xml",
+  "http": "404",
+  "size": "40163",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "trn-translink-gtfs",
+  "url": "https://gtfs.translink.ca/static/latest",
+  "http": "000",
+  "size": "0",
+  "ctype": "",
+  "ok": false
+ },
+ {
+  "id": "trn-bcferries",
+  "url": "https://www.bcferries.com/rss/service-notices",
+  "http": "404",
+  "size": "63262",
+  "ctype": "text/html;charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "trn-viarail",
+  "url": "https://www.viarail.ca/en/news/feed",
+  "http": "404",
+  "size": "361542",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "wx-ec-vancouver",
+  "url": "https://weather.gc.ca/rss/city/bc-74_e.xml",
+  "http": "404",
+  "size": "2820",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "wx-ec-victoria",
+  "url": "https://weather.gc.ca/rss/city/bc-85_e.xml",
+  "http": "404",
+  "size": "2820",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "wx-ec-whistler",
+  "url": "https://weather.gc.ca/rss/city/bc-79_e.xml",
+  "http": "404",
+  "size": "2820",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "wx-ec-kelowna",
+  "url": "https://weather.gc.ca/rss/city/bc-20_e.xml",
+  "http": "404",
+  "size": "2820",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "wx-ec-toronto",
+  "url": "https://weather.gc.ca/rss/city/on-143_e.xml",
+  "http": "404",
+  "size": "2820",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "wx-ec-montreal",
+  "url": "https://weather.gc.ca/rss/city/qc-147_e.xml",
+  "http": "404",
+  "size": "2820",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "leg-cippic",
+  "url": "https://cippic.ca/feed",
+  "http": "404",
+  "size": "2207",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "leg-parl-bills",
+  "url": "https://www.parl.ca/legisinfo/rss/bills.xml",
+  "http": "404",
+  "size": "5796",
+  "ctype": "text/html; charset=utf-8",
+  "ok": false
+ },
+ {
+  "id": "leg-lawfare",
+  "url": "https://www.lawfaremedia.org/rss.xml",
+  "http": "403",
+  "size": "5502",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "job-remoteok",
+  "url": "https://remoteok.com/rss",
+  "http": "404",
+  "size": "2010",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "job-wwr-prog",
+  "url": "https://weworkremotely.com/categories/remote-programming-jobs.rss",
+  "http": "200",
+  "size": "193671",
+  "ctype": "application/rss+xml; charset=utf-8",
+  "ok": true
+ },
+ {
+  "id": "job-wwr-design",
+  "url": "https://weworkremotely.com/categories/remote-design-jobs.rss",
+  "http": "200",
+  "size": "260554",
+  "ctype": "application/rss+xml; charset=utf-8",
+  "ok": true
+ },
+ {
+  "id": "job-workingnomads",
+  "url": "https://www.workingnomads.com/jobs.rss",
+  "http": "404",
+  "size": "179",
+  "ctype": "text/html; charset=utf-8",
+  "ok": false
+ },
+ {
+  "id": "job-authentic",
+  "url": "https://authenticjobs.com/rss/custom.php?pey=1",
+  "http": "404",
+  "size": "32096",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "job-yc",
+  "url": "https://www.ycombinator.com/jobs/feed",
+  "http": "404",
+  "size": "1152",
+  "ctype": "text/html; charset=utf-8",
+  "ok": false
+ },
+ {
+  "id": "job-wellfound",
+  "url": "https://wellfound.com/jobs.rss",
+  "http": "403",
+  "size": "11106",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "job-ottawa-u",
+  "url": "https://www.uottawa.ca/human-resources/rss",
+  "http": "404",
+  "size": "47766",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "com-reddit-van",
+  "url": "https://www.reddit.com/r/vancouver/.rss",
+  "http": "403",
+  "size": "189908",
+  "ctype": "text/html",
+  "ok": false
+ },
+ {
+  "id": "com-dailyhive",
+  "url": "https://dailyhive.com/rss/vancouver",
+  "http": "404",
+  "size": "18473",
+  "ctype": "text/html; charset=utf-8",
+  "ok": false
+ },
+ {
+  "id": "com-newwestrecord",
+  "url": "https://www.newwestrecord.ca/rss",
+  "http": "403",
+  "size": "5593",
+  "ctype": "text/html; charset=UTF-8",
+  "ok": false
+ },
+ {
+  "id": "com-burnabynow",
+  "url": "https://www.burnabynow.com/rss",
+  "http": "200",
+  "size": "43526",
+  "ctype": "text/html; charset=utf-8",
+  "ok": true
+ },
+ {
+  "id": "com-vancouver-need",
+  "url": "https://vancouver.need.to/feed/",
+  "http": "000",
+  "size": "0",
+  "ctype": "",
+  "ok": false
+ }
+]

@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "krx-core",
+    "krx-provenance",
+    "krx-scheduler",
+    "krx-dedup",
+    "krx-scrapers",
+    "krx-organelles",
+    "krx-redteam",
+    "krx-exchange",
+    "krx-hardening",
+    "krx-health",
+]
+
+[workspace.dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls-native-roots", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+feed-rs = "2"
+scraper = "0.24"
+blake2 = "0.10"
+digest = "0.10"
+url = "2"
+thiserror = "2"

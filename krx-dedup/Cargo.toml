@@ -1,0 +1,9 @@
+[package]
+name = "krx-dedup"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+krx-core = { path = "../krx-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }

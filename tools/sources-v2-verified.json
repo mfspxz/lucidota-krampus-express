@@ -1,0 +1,612 @@
+[
+ {
+  "id": "news-cbc-bc",
+  "category": "news",
+  "name": "CBC British Columbia",
+  "url": "https://www.cbc.ca/webfeed/rss/rss-britishcolumbia",
+  "parser": "feed",
+  "http": "400",
+  "size": "35",
+  "ok": false
+ },
+ {
+  "id": "news-cbc-bc-alt",
+  "category": "news",
+  "name": "Vancouver Sun",
+  "url": "https://vancouversun.com/feed",
+  "parser": "feed",
+  "http": "200",
+  "size": "22607",
+  "ok": true
+ },
+ {
+  "id": "news-tyee",
+  "category": "news",
+  "name": "The Tyee",
+  "url": "https://thetyee.ca/rss/",
+  "parser": "feed",
+  "http": "404",
+  "size": "81606",
+  "ok": false
+ },
+ {
+  "id": "news-ap",
+  "category": "news",
+  "name": "PBS NewsHour",
+  "url": "https://www.pbs.org/newshour/feed",
+  "parser": "feed",
+  "http": "404",
+  "size": "14342",
+  "ok": false
+ },
+ {
+  "id": "news-ap-alt",
+  "category": "news",
+  "name": "NBC News",
+  "url": "https://feeds.nbcnews.com/nbcnews/public/news",
+  "parser": "feed",
+  "http": "200",
+  "size": "47483",
+  "ok": true
+ },
+ {
+  "id": "govdata-ckan-us",
+  "category": "gov-data",
+  "name": "data.gov CKAN Package List",
+  "url": "https://catalog.data.gov/api/3/action/package_list",
+  "parser": "json_api",
+  "http": "404",
+  "size": "36",
+  "ok": false
+ },
+ {
+  "id": "govdata-toronto",
+  "category": "gov-data",
+  "name": "Toronto Open Data Packages",
+  "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_search?q=transit&rows=5",
+  "parser": "json_api",
+  "http": "200",
+  "size": "59536",
+  "ok": true
+ },
+ {
+  "id": "govdata-dataeuropa",
+  "category": "gov-data",
+  "name": "data.europa.eu Datasets",
+  "url": "https://data.europa.eu/api/hub/search/datasets?limit=5",
+  "parser": "json_api",
+  "http": "400",
+  "size": "11",
+  "ok": false
+ },
+ {
+  "id": "govdata-datagovuk",
+  "category": "gov-data",
+  "name": "data.gov.uk Packages",
+  "url": "https://data.gov.uk/api/3/action/package_search?q=transport&rows=5",
+  "parser": "json_api",
+  "http": "200",
+  "size": "28945",
+  "ok": true
+ },
+ {
+  "id": "grants-npq",
+  "category": "grants",
+  "name": "Nonprofit Quarterly",
+  "url": "https://nonprofitquarterly.org/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "209339",
+  "ok": true
+ },
+ {
+  "id": "grants-nserc",
+  "category": "grants",
+  "name": "NSERC News",
+  "url": "https://www.nserc-crsng.gc.ca/_RSS/RSS-Feed_eng.asp",
+  "parser": "feed",
+  "http": "404",
+  "size": "7915",
+  "ok": false
+ },
+ {
+  "id": "grants-sshrc",
+  "category": "grants",
+  "name": "SSHRC News",
+  "url": "https://www.sshrc-crsh.gc.ca/_RSS/RSS-Feed_eng.asp",
+  "parser": "feed",
+  "http": "404",
+  "size": "1245",
+  "ok": false
+ },
+ {
+  "id": "grants-cihr",
+  "category": "grants",
+  "name": "CIHR News",
+  "url": "https://cihr-irsc.gc.ca/e/45378.html",
+  "parser": "text",
+  "http": "000",
+  "size": "0",
+  "ok": false
+ },
+ {
+  "id": "grants-candid-blog",
+  "category": "grants",
+  "name": "Candid Blog",
+  "url": "https://blog.candid.org/",
+  "parser": "text",
+  "http": "403",
+  "size": "919",
+  "ok": false
+ },
+ {
+  "id": "grants-pnd",
+  "category": "grants",
+  "name": "Philanthropy News Digest",
+  "url": "https://philanthropynewsdigest.org/news",
+  "parser": "text",
+  "http": "403",
+  "size": "919",
+  "ok": false
+ },
+ {
+  "id": "grants-devex",
+  "category": "grants",
+  "name": "Devex",
+  "url": "https://www.devex.com/news",
+  "parser": "text",
+  "http": "403",
+  "size": "769",
+  "ok": false
+ },
+ {
+  "id": "grants-charityvillage",
+  "category": "grants",
+  "name": "CharityVillage News",
+  "url": "https://charityvillage.com/rss",
+  "parser": "feed",
+  "http": "404",
+  "size": "5231",
+  "ok": false
+ },
+ {
+  "id": "grants-philanthropist",
+  "category": "grants",
+  "name": "The Philanthropist",
+  "url": "https://thephilanthropist.ca/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "21129",
+  "ok": true
+ },
+ {
+  "id": "re-calculatedrisk",
+  "category": "real-estate",
+  "name": "Calculated Risk",
+  "url": "https://www.calculatedriskblog.com/feeds/posts/default",
+  "parser": "feed",
+  "http": "200",
+  "size": "118147",
+  "ok": true
+ },
+ {
+  "id": "re-eyeonhousing",
+  "category": "real-estate",
+  "name": "Eye On Housing",
+  "url": "https://eyeonhousing.org/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "25854",
+  "ok": true
+ },
+ {
+  "id": "re-strongtowns",
+  "category": "real-estate",
+  "name": "Strong Towns Journal",
+  "url": "https://www.strongtowns.org/journal/feed",
+  "parser": "feed",
+  "http": "404",
+  "size": "104567",
+  "ok": false
+ },
+ {
+  "id": "re-cmhc",
+  "category": "real-estate",
+  "name": "CMHC Newsroom",
+  "url": "https://www.cmhc-schl.gc.ca/en/media-newsroom/news-releases.rss",
+  "parser": "feed",
+  "http": "404",
+  "size": "1245",
+  "ok": false
+ },
+ {
+  "id": "re-nar",
+  "category": "real-estate",
+  "name": "NAR Realtor Magazine",
+  "url": "https://www.nar.realtor/rss",
+  "parser": "feed",
+  "http": "200",
+  "size": "397381",
+  "ok": true
+ },
+ {
+  "id": "re-toronto-star-housing",
+  "category": "real-estate",
+  "name": "Toronto Star Housing",
+  "url": "https://www.thestar.com/content/thestar/feed.RSSManagerServlet.articles.realestate.xml",
+  "parser": "feed",
+  "http": "429",
+  "size": "64",
+  "ok": false
+ },
+ {
+  "id": "mkt-gcsurplus",
+  "category": "marketplace",
+  "name": "GCSurplus",
+  "url": "https://www.gcsurplus.ca/mn-eng.cfm",
+  "parser": "text",
+  "http": "000",
+  "size": "0",
+  "ok": false
+ },
+ {
+  "id": "mkt-bcauction",
+  "category": "marketplace",
+  "name": "BC Auction",
+  "url": "https://www.bcauction.ca/",
+  "parser": "text",
+  "http": "200",
+  "size": "346",
+  "ok": true
+ },
+ {
+  "id": "mkt-couponfollow",
+  "category": "marketplace",
+  "name": "CouponFollow",
+  "url": "https://www.couponfollow.com/rss",
+  "parser": "feed",
+  "http": "404",
+  "size": "77628",
+  "ok": false
+ },
+ {
+  "id": "mkt-gizmodo-deals",
+  "category": "marketplace",
+  "name": "Gizmodo Deals",
+  "url": "https://gizmodo.com/rss",
+  "parser": "feed",
+  "http": "200",
+  "size": "25272",
+  "ok": true
+ },
+ {
+  "id": "mkt-bradsdeals",
+  "category": "marketplace",
+  "name": "Brads Deals Blog",
+  "url": "https://www.bradsdeals.com/blog/feed",
+  "parser": "feed",
+  "http": "404",
+  "size": "681343",
+  "ok": false
+ },
+ {
+  "id": "mkt-dealcatcher",
+  "category": "marketplace",
+  "name": "DealCatcher",
+  "url": "https://www.dealcatcher.com/rss",
+  "parser": "feed",
+  "http": "200",
+  "size": "35820",
+  "ok": true
+ },
+ {
+  "id": "evt-cultch",
+  "category": "events",
+  "name": "The Cultch",
+  "url": "https://thecultch.com/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "166411",
+  "ok": true
+ },
+ {
+  "id": "evt-balletbc",
+  "category": "events",
+  "name": "Ballet BC",
+  "url": "https://balletbc.com/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "15198",
+  "ok": true
+ },
+ {
+  "id": "evt-vso",
+  "category": "events",
+  "name": "Vancouver Symphony",
+  "url": "https://www.vancouversymphony.ca/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "13095",
+  "ok": true
+ },
+ {
+  "id": "evt-nvcl",
+  "category": "events",
+  "name": "North Van City Library",
+  "url": "https://www.nvcl.ca/feed",
+  "parser": "feed",
+  "http": "200",
+  "size": "130285",
+  "ok": true
+ },
+ {
+  "id": "trn-translink-news",
+  "category": "transit",
+  "name": "TransLink News",
+  "url": "https://www.translink.ca/feed",
+  "parser": "feed",
+  "http": "404",
+  "size": "1050618",
+  "ok": false
+ },
+ {
+  "id": "trn-transportpolitic",
+  "category": "transit",
+  "name": "The Transport Politic",
+  "url": "https://www.thetransportpolitic.com/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "246243",
+  "ok": true
+ },
+ {
+  "id": "trn-metro-mag",
+  "category": "transit",
+  "name": "Metro Magazine",
+  "url": "https://www.metro-magazine.com/rss/",
+  "parser": "feed",
+  "http": "200",
+  "size": "145471",
+  "ok": true
+ },
+ {
+  "id": "trn-masstransit",
+  "category": "transit",
+  "name": "Mass Transit Mag",
+  "url": "https://www.masstransitmag.com/rss",
+  "parser": "feed",
+  "http": "404",
+  "size": "93411",
+  "ok": false
+ },
+ {
+  "id": "trn-railwayage",
+  "category": "transit",
+  "name": "Railway Age",
+  "url": "https://www.railwayage.com/rss/",
+  "parser": "feed",
+  "http": "403",
+  "size": "5485",
+  "ok": false
+ },
+ {
+  "id": "trn-bcferries",
+  "category": "transit",
+  "name": "BC Ferries",
+  "url": "https://www.bcferries.com/",
+  "parser": "text",
+  "http": "200",
+  "size": "116871",
+  "ok": true
+ },
+ {
+  "id": "wx-om-ottawa",
+  "category": "weather",
+  "name": "Open-Meteo Ottawa",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.70&current=temperature_2m,weather_code&timezone=America%2FToronto",
+  "parser": "json_api",
+  "http": "200",
+  "size": "384",
+  "ok": true
+ },
+ {
+  "id": "wx-om-halifax",
+  "category": "weather",
+  "name": "Open-Meteo Halifax",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=44.65&longitude=-63.57&current=temperature_2m,weather_code&timezone=America%2FHalifax",
+  "parser": "json_api",
+  "http": "200",
+  "size": "385",
+  "ok": true
+ },
+ {
+  "id": "wx-om-edmonton",
+  "category": "weather",
+  "name": "Open-Meteo Edmonton",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=53.55&longitude=-113.49&current=temperature_2m,weather_code&timezone=America%2FEdmonton",
+  "parser": "json_api",
+  "http": "200",
+  "size": "388",
+  "ok": true
+ },
+ {
+  "id": "wx-om-winnipeg",
+  "category": "weather",
+  "name": "Open-Meteo Winnipeg",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=49.90&longitude=-97.14&current=temperature_2m,weather_code&timezone=America%2FWinnipeg",
+  "parser": "json_api",
+  "http": "200",
+  "size": "388",
+  "ok": true
+ },
+ {
+  "id": "wx-om-quebec",
+  "category": "weather",
+  "name": "Open-Meteo Quebec City",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=46.81&longitude=-71.21&current=temperature_2m,weather_code&timezone=America%2FToronto",
+  "parser": "json_api",
+  "http": "200",
+  "size": "385",
+  "ok": true
+ },
+ {
+  "id": "wx-om-whitehorse",
+  "category": "weather",
+  "name": "Open-Meteo Whitehorse",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=60.72&longitude=-135.06&current=temperature_2m,weather_code&timezone=America%2FWhitehorse",
+  "parser": "json_api",
+  "http": "200",
+  "size": "391",
+  "ok": true
+ },
+ {
+  "id": "leg-slaw",
+  "category": "legal",
+  "name": "Slaw Legal Blog",
+  "url": "https://www.slaw.ca/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "326421",
+  "ok": true
+ },
+ {
+  "id": "leg-justsecurity",
+  "category": "legal",
+  "name": "Just Security",
+  "url": "https://www.justsecurity.org/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "5348055",
+  "ok": true
+ },
+ {
+  "id": "leg-cippic",
+  "category": "legal",
+  "name": "CIPPIC",
+  "url": "https://cippic.ca/en/news/feed",
+  "parser": "feed",
+  "http": "404",
+  "size": "831657",
+  "ok": false
+ },
+ {
+  "id": "leg-emptywheel",
+  "category": "legal",
+  "name": "emptywheel",
+  "url": "https://www.emptywheel.net/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "130801",
+  "ok": true
+ },
+ {
+  "id": "job-remoteok",
+  "category": "jobs",
+  "name": "RemoteOK",
+  "url": "https://remoteok.com/remote-jobs.rss",
+  "parser": "feed",
+  "http": "410",
+  "size": "152",
+  "ok": false
+ },
+ {
+  "id": "job-flexjobs",
+  "category": "jobs",
+  "name": "FlexJobs Articles",
+  "url": "https://www.flexjobs.com/blog/feed/",
+  "parser": "feed",
+  "http": "000",
+  "size": "0",
+  "ok": false
+ },
+ {
+  "id": "job-jobspresso",
+  "category": "jobs",
+  "name": "Jobspresso",
+  "url": "https://jobspresso.co/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "977",
+  "ok": true
+ },
+ {
+  "id": "job-smashing",
+  "category": "jobs",
+  "name": "Smashing Jobs",
+  "url": "https://www.smashingmagazine.com/jobs/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "411",
+  "ok": true
+ },
+ {
+  "id": "job-dailyremote",
+  "category": "jobs",
+  "name": "DailyRemote",
+  "url": "https://dailyremote.com/remote-jobs.rss",
+  "parser": "feed",
+  "http": "404",
+  "size": "36616",
+  "ok": false
+ },
+ {
+  "id": "job-eluta",
+  "category": "jobs",
+  "name": "Eluta",
+  "url": "https://www.eluta.ca/rss",
+  "parser": "feed",
+  "http": "000",
+  "size": "0",
+  "ok": false
+ },
+ {
+  "id": "job-startupjobs",
+  "category": "jobs",
+  "name": "Startup Jobs (HN)",
+  "url": "https://hnrss.org/jobs",
+  "parser": "feed",
+  "http": "502",
+  "size": "150",
+  "ok": false
+ },
+ {
+  "id": "com-reddit-van-old",
+  "category": "community",
+  "name": "r/vancouver (old)",
+  "url": "https://old.reddit.com/r/vancouver/.rss",
+  "parser": "feed",
+  "http": "200",
+  "size": "324861",
+  "ok": true
+ },
+ {
+  "id": "com-citynews",
+  "category": "community",
+  "name": "CityNews Vancouver",
+  "url": "https://www.citynews1130.com/feed/",
+  "parser": "feed",
+  "http": "200",
+  "size": "37522",
+  "ok": true
+ },
+ {
+  "id": "com-newwestrecord",
+  "category": "community",
+  "name": "New West Record",
+  "url": "https://www.newwestrecord.ca/feed/",
+  "parser": "feed",
+  "http": "403",
+  "size": "5593",
+  "ok": false
+ },
+ {
+  "id": "com-dailyhive",
+  "category": "community",
+  "name": "Daily Hive",
+  "url": "https://dailyhive.com/feed",
+  "parser": "feed",
+  "http": "200",
+  "size": "446211",
+  "ok": true
+ }
+]

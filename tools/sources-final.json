@@ -1,0 +1,1358 @@
+[
+ {
+  "id": "news-cbc-top",
+  "category": "news",
+  "name": "CBC Top Stories",
+  "url": "https://www.cbc.ca/webfeed/rss/rss-topstories",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "news-cbc-bc-alt",
+  "category": "news",
+  "name": "Vancouver Sun",
+  "url": "https://vancouversun.com/feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "22607"
+ },
+ {
+  "id": "news-bbc-world",
+  "category": "news",
+  "name": "BBC World",
+  "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "news-bbc-top",
+  "category": "news",
+  "name": "BBC Top Stories",
+  "url": "https://feeds.bbci.co.uk/news/rss.xml",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "24837"
+ },
+ {
+  "id": "news-cbc-world",
+  "category": "news",
+  "name": "CBC World",
+  "url": "https://www.cbc.ca/webfeed/rss/rss-world",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "24885"
+ },
+ {
+  "id": "news-npr",
+  "category": "news",
+  "name": "NPR News",
+  "url": "https://feeds.npr.org/1001/rss.xml",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "news-guardian-world",
+  "category": "news",
+  "name": "Guardian World",
+  "url": "https://www.theguardian.com/world/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "news-aljazeera",
+  "category": "news",
+  "name": "Al Jazeera All News",
+  "url": "https://www.aljazeera.com/xml/rss/all.xml",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "news-dw",
+  "category": "news",
+  "name": "Deutsche Welle All",
+  "url": "https://rss.dw.com/rdf/rss-en-all",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "news-propublica",
+  "category": "news",
+  "name": "ProPublica",
+  "url": "https://www.propublica.org/feeds/propublica/main",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "news-straight",
+  "category": "news",
+  "name": "Georgia Straight",
+  "url": "https://www.straight.com/rss.xml",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "news-democracy-now",
+  "category": "news",
+  "name": "Democracy Now",
+  "url": "https://www.democracynow.org/democracynow.rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "govdata-usgs-quake",
+  "category": "gov-data",
+  "name": "USGS Earthquakes (M1+ 20)",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=20&orderby=time",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "govdata-fedregister",
+  "category": "gov-data",
+  "name": "US Federal Register Articles",
+  "url": "https://www.federalregister.gov/api/v1/articles.json?per_page=20&order=newest",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "govdata-worldbank-pop",
+  "category": "gov-data",
+  "name": "World Bank Population Indicator",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "govdata-nyc-views",
+  "category": "gov-data",
+  "name": "NYC Open Data Catalog",
+  "url": "https://data.cityofnewyork.us/api/views.json?limit=20",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "govdata-ckan-canada",
+  "category": "gov-data",
+  "name": "Canada Open Data Packages",
+  "url": "https://open.canada.ca/data/api/3/action/package_search?q=transit&rows=20",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "govdata-gbif",
+  "category": "gov-data",
+  "name": "GBIF Species Search",
+  "url": "https://api.gbif.org/v1/species/search?q=corvus&limit=20",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "govdata-openfda",
+  "category": "gov-data",
+  "name": "openFDA Drug Adverse Events",
+  "url": "https://api.fda.gov/drug/event.json?limit=5",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "govdata-datagovuk",
+  "category": "gov-data",
+  "name": "data.gov.uk Packages",
+  "url": "https://data.gov.uk/api/3/action/package_search?q=transport&rows=5",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": "28945"
+ },
+ {
+  "id": "govdata-toronto",
+  "category": "gov-data",
+  "name": "Toronto Open Data Packages",
+  "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_search?q=transit&rows=5",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": "59536"
+ },
+ {
+  "id": "govdata-usgs-m5",
+  "category": "gov-data",
+  "name": "USGS M5+ Quakes",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=5&minmagnitude=5&orderby=time",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": "4076"
+ },
+ {
+  "id": "govdata-gbif-occ",
+  "category": "gov-data",
+  "name": "GBIF Occurrences",
+  "url": "https://api.gbif.org/v1/occurrence/search?limit=5",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": "28523"
+ },
+ {
+  "id": "govdata-fedregister-agencies",
+  "category": "gov-data",
+  "name": "Federal Register Agencies",
+  "url": "https://www.federalregister.gov/api/v1/agencies.json?per_page=5",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": "695544"
+ },
+ {
+  "id": "grants-mitacs",
+  "category": "grants",
+  "name": "Mitacs News",
+  "url": "https://www.mitacs.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "grants-fundsforngos",
+  "category": "grants",
+  "name": "FundsforNGOs Latest",
+  "url": "https://fundsforngos.org/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "grants-vancouver-fdn",
+  "category": "grants",
+  "name": "Vancouver Foundation News",
+  "url": "https://www.vancouverfoundation.ca/feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "grants-npq",
+  "category": "grants",
+  "name": "Nonprofit Quarterly",
+  "url": "https://nonprofitquarterly.org/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "209339"
+ },
+ {
+  "id": "grants-philanthropist",
+  "category": "grants",
+  "name": "The Philanthropist",
+  "url": "https://thephilanthropist.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "21129"
+ },
+ {
+  "id": "grants-canada-news",
+  "category": "grants",
+  "name": "Canada.ca ISED News",
+  "url": "https://www.canada.ca/en/news/advanced-news-search/news-results.html",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "grants-ec",
+  "category": "grants",
+  "name": "Environment Canada Funding",
+  "url": "https://www.canada.ca/en/environment-climate-change/news.html",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "grants-univaffairs",
+  "category": "grants",
+  "name": "University Affairs",
+  "url": "https://www.universityaffairs.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "117390"
+ },
+ {
+  "id": "grants-calgaryfdn",
+  "category": "grants",
+  "name": "Calgary Foundation",
+  "url": "https://www.calgaryfoundation.org/feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "91309"
+ },
+ {
+  "id": "grants-nserc-page",
+  "category": "grants",
+  "name": "NSERC Site",
+  "url": "https://www.nserc-crsng.gc.ca/index_eng.asp",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": "38592"
+ },
+ {
+  "id": "grants-futurepreneur",
+  "category": "grants",
+  "name": "Futurpreneur",
+  "url": "https://www.futurpreneur.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "95809"
+ },
+ {
+  "id": "grants-pmo",
+  "category": "grants",
+  "name": "PMO News",
+  "url": "https://pm.gc.ca/en/news",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": "39402"
+ },
+ {
+  "id": "re-housingwire",
+  "category": "real-estate",
+  "name": "HousingWire",
+  "url": "https://www.housingwire.com/rss/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "re-curbed",
+  "category": "real-estate",
+  "name": "Curbed",
+  "url": "https://www.curbed.com/rss/index.xml",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "re-canadian-real-estate",
+  "category": "real-estate",
+  "name": "Canadian Real Estate Magazine",
+  "url": "https://www.canadianrealestatemagazine.ca/rss/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "re-creb",
+  "category": "real-estate",
+  "name": "CREB News",
+  "url": "https://www.creb.com/News/",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "re-shelterforce",
+  "category": "real-estate",
+  "name": "Shelterforce",
+  "url": "https://shelterforce.org/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "re-calculatedrisk",
+  "category": "real-estate",
+  "name": "Calculated Risk",
+  "url": "https://www.calculatedriskblog.com/feeds/posts/default",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "118147"
+ },
+ {
+  "id": "re-eyeonhousing",
+  "category": "real-estate",
+  "name": "Eye On Housing",
+  "url": "https://eyeonhousing.org/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "25854"
+ },
+ {
+  "id": "re-nar",
+  "category": "real-estate",
+  "name": "NAR Realtor Magazine",
+  "url": "https://www.nar.realtor/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "397381"
+ },
+ {
+  "id": "re-census-housing",
+  "category": "real-estate",
+  "name": "US Census Housing Vacancies",
+  "url": "https://api.census.gov/data/2023/acs/acs5?get=NAME,B25002_001E&for=state:*",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "re-crea",
+  "category": "real-estate",
+  "name": "CREA",
+  "url": "https://www.crea.ca/feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "3680854"
+ },
+ {
+  "id": "re-fanniemae",
+  "category": "real-estate",
+  "name": "Fannie Mae Newsroom",
+  "url": "https://www.fanniemae.com/newsroom",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": "103543"
+ },
+ {
+  "id": "re-freddiemac",
+  "category": "real-estate",
+  "name": "Freddie Mac News",
+  "url": "https://www.freddiemac.com/news",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": "95419"
+ },
+ {
+  "id": "mkt-rfd",
+  "category": "marketplace",
+  "name": "RedFlagDeals Hot Deals",
+  "url": "https://forums.redflagdeals.com/feed/forum/9",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "mkt-slickdeals",
+  "category": "marketplace",
+  "name": "Slickdeals Popular",
+  "url": "https://slickdeals.net/newsearch.php?firstonly=1&pp=20&sort=newest&rating=popular&rss=1",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "mkt-bensbargains",
+  "category": "marketplace",
+  "name": "Ben's Bargains",
+  "url": "https://bensbargains.com/rss/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "mkt-dealnews",
+  "category": "marketplace",
+  "name": "dealnews",
+  "url": "https://dealnews.com/rss/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "mkt-dansdeals",
+  "category": "marketplace",
+  "name": "Dan's Deals",
+  "url": "https://www.dansdeals.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "mkt-retailmenot",
+  "category": "marketplace",
+  "name": "RetailMeNot Blog",
+  "url": "https://www.retailmenot.com/blog/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "mkt-ebay-deals",
+  "category": "marketplace",
+  "name": "eBay Daily Deals RSS",
+  "url": "https://www.ebay.com/sch/ebayadvsearch/?_rss=1",
+  "parser": "feed",
+  "verified_http": "307",
+  "verified_bytes": null
+ },
+ {
+  "id": "mkt-bcauction",
+  "category": "marketplace",
+  "name": "BC Auction",
+  "url": "https://www.bcauction.ca/",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": "346"
+ },
+ {
+  "id": "mkt-gizmodo-deals",
+  "category": "marketplace",
+  "name": "Gizmodo Deals",
+  "url": "https://gizmodo.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "25272"
+ },
+ {
+  "id": "mkt-dealcatcher",
+  "category": "marketplace",
+  "name": "DealCatcher",
+  "url": "https://www.dealcatcher.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "35820"
+ },
+ {
+  "id": "mkt-fatwallet",
+  "category": "marketplace",
+  "name": "FatWallet Forums",
+  "url": "https://www.fatwallet.com/forums/feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "1963689"
+ },
+ {
+  "id": "mkt-rakuten",
+  "category": "marketplace",
+  "name": "Rakuten Blog",
+  "url": "https://www.rakuten.com/blog/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "25328"
+ },
+ {
+  "id": "evt-miss604",
+  "category": "events",
+  "name": "Miss604 Vancouver Events",
+  "url": "https://miss604.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "evt-ubc",
+  "category": "events",
+  "name": "UBC News",
+  "url": "https://news.ubc.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "evt-vag",
+  "category": "events",
+  "name": "Vancouver Art Gallery",
+  "url": "https://www.vanartgallery.bc.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "evt-science-world",
+  "category": "events",
+  "name": "Science World News",
+  "url": "https://www.scienceworld.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "evt-vanfolkfest",
+  "category": "events",
+  "name": "Vancouver Folk Fest",
+  "url": "https://thefestival.bc.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "evt-push-festival",
+  "category": "events",
+  "name": "PuSh Festival",
+  "url": "https://pushfestival.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "evt-dancehouse",
+  "category": "events",
+  "name": "DanceHouse",
+  "url": "https://www.dancehouse.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "evt-billboard-events",
+  "category": "events",
+  "name": "Billboard Events",
+  "url": "https://www.billboard.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "evt-cultch",
+  "category": "events",
+  "name": "The Cultch",
+  "url": "https://thecultch.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "166411"
+ },
+ {
+  "id": "evt-balletbc",
+  "category": "events",
+  "name": "Ballet BC",
+  "url": "https://balletbc.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "15198"
+ },
+ {
+  "id": "evt-vso",
+  "category": "events",
+  "name": "Vancouver Symphony",
+  "url": "https://www.vancouversymphony.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "13095"
+ },
+ {
+  "id": "evt-nvcl",
+  "category": "events",
+  "name": "North Van City Library",
+  "url": "https://www.nvcl.ca/feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "130285"
+ },
+ {
+  "id": "trn-buzzer",
+  "category": "transit",
+  "name": "TransLink Buzzer Blog",
+  "url": "https://buzzer.translink.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "trn-transitapp-blog",
+  "category": "transit",
+  "name": "Transit App Blog",
+  "url": "https://blog.transitapp.com/rss/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "trn-humantransit",
+  "category": "transit",
+  "name": "Human Transit",
+  "url": "https://humantransit.org/feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "trn-streetsblog",
+  "category": "transit",
+  "name": "Streetsblog USA",
+  "url": "https://usa.streetsblog.org/feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "trn-railway-news",
+  "category": "transit",
+  "name": "Railway News",
+  "url": "https://www.railway-technology.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "trn-transportpolitic",
+  "category": "transit",
+  "name": "The Transport Politic",
+  "url": "https://www.thetransportpolitic.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "246243"
+ },
+ {
+  "id": "trn-metro-mag",
+  "category": "transit",
+  "name": "Metro Magazine",
+  "url": "https://www.metro-magazine.com/rss/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "145471"
+ },
+ {
+  "id": "trn-ttc-gtfs",
+  "category": "transit",
+  "name": "TTC GTFS Static",
+  "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/ttc-routes-and-schedules",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "trn-bcferries",
+  "category": "transit",
+  "name": "BC Ferries",
+  "url": "https://www.bcferries.com/",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": "116871"
+ },
+ {
+  "id": "trn-intelligent",
+  "category": "transit",
+  "name": "Intelligent Transport",
+  "url": "https://www.intelligenttransport.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "103725"
+ },
+ {
+  "id": "trn-railwaygazette",
+  "category": "transit",
+  "name": "Railway Gazette",
+  "url": "https://www.railwaygazette.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "62266"
+ },
+ {
+  "id": "trn-pedobs",
+  "category": "transit",
+  "name": "Pedestrian Observations",
+  "url": "https://pedestrianobservations.com/feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "116912"
+ },
+ {
+  "id": "wx-om-vancouver",
+  "category": "weather",
+  "name": "Open-Meteo Vancouver",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=49.28&longitude=-123.12&current=temperature_2m,weather_code&timezone=America%2FVancouver",
+  "parser": "json_api",
+  "access": {
+   "public_api": {
+    "terms_url": "https://open-meteo.com/en/terms"
+   }
+  },
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "wx-om-newwest",
+  "category": "weather",
+  "name": "Open-Meteo New Westminster",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=49.20&longitude=-122.91&current=temperature_2m,weather_code&timezone=America%2FVancouver",
+  "parser": "json_api",
+  "access": {
+   "public_api": {
+    "terms_url": "https://open-meteo.com/en/terms"
+   }
+  },
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "wx-om-victoria",
+  "category": "weather",
+  "name": "Open-Meteo Victoria",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=48.43&longitude=-123.36&current=temperature_2m,weather_code&timezone=America%2FVancouver",
+  "parser": "json_api",
+  "access": {
+   "public_api": {
+    "terms_url": "https://open-meteo.com/en/terms"
+   }
+  },
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "wx-om-calgary",
+  "category": "weather",
+  "name": "Open-Meteo Calgary",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=51.05&longitude=-114.06&current=temperature_2m,weather_code&timezone=America%2FEdmonton",
+  "parser": "json_api",
+  "access": {
+   "public_api": {
+    "terms_url": "https://open-meteo.com/en/terms"
+   }
+  },
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "wx-om-toronto",
+  "category": "weather",
+  "name": "Open-Meteo Toronto",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m,weather_code&timezone=America%2FToronto",
+  "parser": "json_api",
+  "access": {
+   "public_api": {
+    "terms_url": "https://open-meteo.com/en/terms"
+   }
+  },
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "wx-om-montreal",
+  "category": "weather",
+  "name": "Open-Meteo Montreal",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=45.50&longitude=-73.57&current=temperature_2m,weather_code&timezone=America%2FToronto",
+  "parser": "json_api",
+  "access": {
+   "public_api": {
+    "terms_url": "https://open-meteo.com/en/terms"
+   }
+  },
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "wx-om-ottawa",
+  "category": "weather",
+  "name": "Open-Meteo Ottawa",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.70&current=temperature_2m,weather_code&timezone=America%2FToronto",
+  "parser": "json_api",
+  "access": {
+   "public_api": {
+    "terms_url": "https://open-meteo.com/en/terms"
+   }
+  },
+  "verified_http": "200",
+  "verified_bytes": "384"
+ },
+ {
+  "id": "wx-om-halifax",
+  "category": "weather",
+  "name": "Open-Meteo Halifax",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=44.65&longitude=-63.57&current=temperature_2m,weather_code&timezone=America%2FHalifax",
+  "parser": "json_api",
+  "access": {
+   "public_api": {
+    "terms_url": "https://open-meteo.com/en/terms"
+   }
+  },
+  "verified_http": "200",
+  "verified_bytes": "385"
+ },
+ {
+  "id": "wx-om-edmonton",
+  "category": "weather",
+  "name": "Open-Meteo Edmonton",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=53.55&longitude=-113.49&current=temperature_2m,weather_code&timezone=America%2FEdmonton",
+  "parser": "json_api",
+  "access": {
+   "public_api": {
+    "terms_url": "https://open-meteo.com/en/terms"
+   }
+  },
+  "verified_http": "200",
+  "verified_bytes": "388"
+ },
+ {
+  "id": "wx-om-winnipeg",
+  "category": "weather",
+  "name": "Open-Meteo Winnipeg",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=49.90&longitude=-97.14&current=temperature_2m,weather_code&timezone=America%2FWinnipeg",
+  "parser": "json_api",
+  "access": {
+   "public_api": {
+    "terms_url": "https://open-meteo.com/en/terms"
+   }
+  },
+  "verified_http": "200",
+  "verified_bytes": "388"
+ },
+ {
+  "id": "wx-om-quebec",
+  "category": "weather",
+  "name": "Open-Meteo Quebec City",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=46.81&longitude=-71.21&current=temperature_2m,weather_code&timezone=America%2FToronto",
+  "parser": "json_api",
+  "access": {
+   "public_api": {
+    "terms_url": "https://open-meteo.com/en/terms"
+   }
+  },
+  "verified_http": "200",
+  "verified_bytes": "385"
+ },
+ {
+  "id": "wx-om-whitehorse",
+  "category": "weather",
+  "name": "Open-Meteo Whitehorse",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=60.72&longitude=-135.06&current=temperature_2m,weather_code&timezone=America%2FWhitehorse",
+  "parser": "json_api",
+  "access": {
+   "public_api": {
+    "terms_url": "https://open-meteo.com/en/terms"
+   }
+  },
+  "verified_http": "200",
+  "verified_bytes": "391"
+ },
+ {
+  "id": "leg-eff",
+  "category": "legal",
+  "name": "EFF Deeplinks",
+  "url": "https://www.eff.org/rss/updates.xml",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "leg-techdirt",
+  "category": "legal",
+  "name": "Techdirt",
+  "url": "https://www.techdirt.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "leg-scotusblog",
+  "category": "legal",
+  "name": "SCOTUSblog",
+  "url": "https://www.scotusblog.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "leg-bccla",
+  "category": "legal",
+  "name": "BCCLA News",
+  "url": "https://bccla.org/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "leg-canadianlawyer",
+  "category": "legal",
+  "name": "Canadian Lawyer Mag",
+  "url": "https://www.canadianlawyermag.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "20517"
+ },
+ {
+  "id": "leg-scc",
+  "category": "legal",
+  "name": "SCC Judgments",
+  "url": "https://www.scc-csc.ca/judgments-jugements/rss/eng.xml",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "leg-aclu",
+  "category": "legal",
+  "name": "ACLU News",
+  "url": "https://www.aclu.org/feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "leg-slaw",
+  "category": "legal",
+  "name": "Slaw Legal Blog",
+  "url": "https://www.slaw.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "326421"
+ },
+ {
+  "id": "leg-justsecurity",
+  "category": "legal",
+  "name": "Just Security",
+  "url": "https://www.justsecurity.org/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "5348055"
+ },
+ {
+  "id": "leg-emptywheel",
+  "category": "legal",
+  "name": "emptywheel",
+  "url": "https://www.emptywheel.net/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "130801"
+ },
+ {
+  "id": "leg-fedregister-rules",
+  "category": "legal",
+  "name": "Federal Register Rules",
+  "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest&conditions%5Btype%5D%5B%5D=RULE",
+  "parser": "json_api",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "leg-canada-justice",
+  "category": "legal",
+  "name": "Justice Canada News",
+  "url": "https://www.canada.ca/en/department-justice/news.html",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "tech-hn-front",
+  "category": "tech",
+  "name": "Hacker News Front",
+  "url": "https://hnrss.org/frontpage",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "tech-hn-new",
+  "category": "tech",
+  "name": "Hacker News Newest",
+  "url": "https://hnrss.org/newest",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "tech-phoronix",
+  "category": "tech",
+  "name": "Phoronix",
+  "url": "https://www.phoronix.com/rss.php",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "21210"
+ },
+ {
+  "id": "tech-osnews",
+  "category": "tech",
+  "name": "OSNews",
+  "url": "https://www.osnews.com/feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "59296"
+ },
+ {
+  "id": "tech-ars",
+  "category": "tech",
+  "name": "Ars Technica",
+  "url": "https://feeds.arstechnica.com/arstechnica/index",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "tech-verge",
+  "category": "tech",
+  "name": "The Verge",
+  "url": "https://www.theverge.com/rss/index.xml",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "tech-techcrunch",
+  "category": "tech",
+  "name": "TechCrunch",
+  "url": "https://techcrunch.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "tech-wired",
+  "category": "tech",
+  "name": "Wired",
+  "url": "https://www.wired.com/feed/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "tech-mittr",
+  "category": "tech",
+  "name": "MIT Tech Review",
+  "url": "https://www.technologyreview.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "tech-githubblog",
+  "category": "tech",
+  "name": "GitHub Blog",
+  "url": "https://github.blog/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "tech-rustblog",
+  "category": "tech",
+  "name": "Rust Blog",
+  "url": "https://blog.rust-lang.org/feed.xml",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "tech-cfblog",
+  "category": "tech",
+  "name": "Cloudflare Blog",
+  "url": "https://blog.cloudflare.com/rss/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "job-wwr-all",
+  "category": "jobs",
+  "name": "We Work Remotely All",
+  "url": "https://weworkremotely.com/remote-jobs.rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "809425"
+ },
+ {
+  "id": "job-hn-hiring",
+  "category": "jobs",
+  "name": "HN Who Is Hiring (search)",
+  "url": "https://hnrss.org/newest?q=%22who+is+hiring%22&points=10",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "job-bc-gov",
+  "category": "jobs",
+  "name": "BC Gov Careers",
+  "url": "https://www2.gov.bc.ca/gov/content/careers-myhr/job-seekers",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "job-canada-psc",
+  "category": "jobs",
+  "name": "GC Jobs",
+  "url": "https://www.canada.ca/en/public-service-commission/jobs/services/gc-jobs.html",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "job-jobbank",
+  "category": "jobs",
+  "name": "Job Bank Canada",
+  "url": "https://www.jobbank.gc.ca/findajob",
+  "parser": "text",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "job-jobspresso",
+  "category": "jobs",
+  "name": "Jobspresso",
+  "url": "https://jobspresso.co/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "977"
+ },
+ {
+  "id": "job-smashing",
+  "category": "jobs",
+  "name": "Smashing Jobs",
+  "url": "https://www.smashingmagazine.com/jobs/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "411"
+ },
+ {
+  "id": "job-remotive",
+  "category": "jobs",
+  "name": "Remotive",
+  "url": "https://remotive.com/remote-jobs/rss-feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "41387"
+ },
+ {
+  "id": "job-himalayas",
+  "category": "jobs",
+  "name": "Himalayas",
+  "url": "https://himalayas.app/jobs/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "130596"
+ },
+ {
+  "id": "job-nofluff",
+  "category": "jobs",
+  "name": "No Fluff Jobs",
+  "url": "https://nofluffjobs.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "2879482"
+ },
+ {
+  "id": "job-dice",
+  "category": "jobs",
+  "name": "Dice Tech Jobs",
+  "url": "https://www.dice.com/jobs/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "400447"
+ },
+ {
+  "id": "job-mediabistro",
+  "category": "jobs",
+  "name": "Mediabistro Jobs",
+  "url": "https://www.mediabistro.com/jobs/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "65500"
+ },
+ {
+  "id": "com-via",
+  "category": "community",
+  "name": "Vancouver Is Awesome",
+  "url": "https://www.vancouverisawesome.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "com-dailyhive",
+  "category": "community",
+  "name": "Daily Hive",
+  "url": "https://dailyhive.com/feed",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "446211"
+ },
+ {
+  "id": "com-citynews",
+  "category": "community",
+  "name": "CityNews Vancouver",
+  "url": "https://www.citynews1130.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "37522"
+ },
+ {
+  "id": "com-hackvan",
+  "category": "community",
+  "name": "HackVan",
+  "url": "https://hackvan.com/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "com-vhs",
+  "category": "community",
+  "name": "Vancouver Hack Space",
+  "url": "https://vanhack.ca/feed/",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": null
+ },
+ {
+  "id": "com-burnabynow",
+  "category": "community",
+  "name": "Burnaby Now",
+  "url": "https://www.burnabynow.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "43526"
+ },
+ {
+  "id": "com-richmond-news",
+  "category": "community",
+  "name": "Richmond News",
+  "url": "https://www.richmond-news.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "36710"
+ },
+ {
+  "id": "com-delta-optimist",
+  "category": "community",
+  "name": "Delta Optimist",
+  "url": "https://www.delta-optimist.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "35962"
+ },
+ {
+  "id": "com-peacearchnews",
+  "category": "community",
+  "name": "Peace Arch News",
+  "url": "https://www.peacearchnews.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "47139"
+ },
+ {
+  "id": "com-nsnews",
+  "category": "community",
+  "name": "North Shore News",
+  "url": "https://www.nsnews.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "35502"
+ },
+ {
+  "id": "com-tricitynews",
+  "category": "community",
+  "name": "TriCity News",
+  "url": "https://www.tricitynews.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "44135"
+ },
+ {
+  "id": "com-surreyleader",
+  "category": "community",
+  "name": "Surrey Now-Leader",
+  "url": "https://www.surreynowleader.com/rss",
+  "parser": "feed",
+  "verified_http": "200",
+  "verified_bytes": "47187"
+ }
+]

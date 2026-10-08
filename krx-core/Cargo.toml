@@ -1,0 +1,16 @@
+[package]
+name = "krx-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+feed-rs = { workspace = true }
+scraper = { workspace = true }
+blake2 = { workspace = true }
+digest = { workspace = true }
+url = { workspace = true }
+thiserror = { workspace = true }

@@ -1,0 +1,268 @@
+[
+ {
+  "id": "com-nsnews",
+  "category": "community",
+  "name": "North Shore News",
+  "url": "https://www.nsnews.com/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "com-tricitynews",
+  "category": "community",
+  "name": "TriCity News",
+  "url": "https://www.tricitynews.com/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "com-surreyleader",
+  "category": "community",
+  "name": "Surrey Now-Leader",
+  "url": "https://www.surreynowleader.com/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "com-vanobserver",
+  "category": "community",
+  "name": "Vancouver Observer",
+  "url": "https://www.vancouverobserver.com/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "govdata-wb-gdp",
+  "category": "gov-data",
+  "name": "World Bank GDP Canada",
+  "url": "https://api.worldbank.org/v2/country/CAN/indicator/NY.GDP.MKTP.CD?format=json&per_page=5",
+  "parser": "json_api"
+ },
+ {
+  "id": "govdata-usgs-m5",
+  "category": "gov-data",
+  "name": "USGS M5+ Quakes",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=5&minmagnitude=5&orderby=time",
+  "parser": "json_api"
+ },
+ {
+  "id": "govdata-gbif-occ",
+  "category": "gov-data",
+  "name": "GBIF Occurrences",
+  "url": "https://api.gbif.org/v1/occurrence/search?limit=5",
+  "parser": "json_api"
+ },
+ {
+  "id": "govdata-fedregister-agencies",
+  "category": "gov-data",
+  "name": "Federal Register Agencies",
+  "url": "https://www.federalregister.gov/api/v1/agencies.json?per_page=5",
+  "parser": "json_api"
+ },
+ {
+  "id": "grants-univaffairs",
+  "category": "grants",
+  "name": "University Affairs",
+  "url": "https://www.universityaffairs.ca/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "grants-cfi",
+  "category": "grants",
+  "name": "Canada Foundation for Innovation",
+  "url": "https://www.innovation.ca/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "grants-nserc-page",
+  "category": "grants",
+  "name": "NSERC Site",
+  "url": "https://www.nserc-crsng.gc.ca/index_eng.asp",
+  "parser": "text"
+ },
+ {
+  "id": "grants-sshrc-page",
+  "category": "grants",
+  "name": "SSHRC Site",
+  "url": "https://www.sshrc-crsh.gc.ca/home-accueil-eng.aspx",
+  "parser": "text"
+ },
+ {
+  "id": "grants-calgaryfdn",
+  "category": "grants",
+  "name": "Calgary Foundation",
+  "url": "https://www.calgaryfoundation.org/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "grants-ottawafdn",
+  "category": "grants",
+  "name": "Ottawa Community Foundation",
+  "url": "https://www.ottawacommunityfoundation.ca/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "job-remotive",
+  "category": "jobs",
+  "name": "Remotive",
+  "url": "https://remotive.com/remote-jobs/rss-feed",
+  "parser": "feed"
+ },
+ {
+  "id": "job-wwr-all",
+  "category": "jobs",
+  "name": "We Work Remotely All",
+  "url": "https://weworkremotely.com/remote-jobs.rss",
+  "parser": "feed"
+ },
+ {
+  "id": "job-jobbank-news",
+  "category": "jobs",
+  "name": "Job Bank News",
+  "url": "https://www.jobbank.gc.ca/news",
+  "parser": "text"
+ },
+ {
+  "id": "job-bcjobs",
+  "category": "jobs",
+  "name": "BC Jobs",
+  "url": "https://www.bcjobs.ca/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "job-nofluff",
+  "category": "jobs",
+  "name": "No Fluff Jobs",
+  "url": "https://nofluffjobs.com/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "job-ottawa-startup",
+  "category": "jobs",
+  "name": "Ottawa Startups Jobs",
+  "url": "https://www.ottawastartupsjobs.com/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "job-himalayas",
+  "category": "jobs",
+  "name": "Himalayas",
+  "url": "https://himalayas.app/jobs/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "job-arcdev",
+  "category": "jobs",
+  "name": "Arc.dev Jobs",
+  "url": "https://arc.dev/jobs/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "mkt-rfd-main",
+  "category": "marketplace",
+  "name": "RedFlagDeals Main",
+  "url": "https://www.redflagdeals.com/feed/forums/9",
+  "parser": "feed"
+ },
+ {
+  "id": "mkt-woot",
+  "category": "marketplace",
+  "name": "Woot",
+  "url": "https://www.woot.com/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "mkt-1saleaday",
+  "category": "marketplace",
+  "name": "1SaleADay",
+  "url": "https://www.1saleaday.com/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "mkt-techbargains",
+  "category": "marketplace",
+  "name": "TechBargains",
+  "url": "https://www.techbargains.com/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "news-cbc-world",
+  "category": "news",
+  "name": "CBC World",
+  "url": "https://www.cbc.ca/webfeed/rss/rss-world",
+  "parser": "feed"
+ },
+ {
+  "id": "news-bbc-top",
+  "category": "news",
+  "name": "BBC Top Stories",
+  "url": "https://feeds.bbci.co.uk/news/rss.xml",
+  "parser": "feed"
+ },
+ {
+  "id": "news-euronews",
+  "category": "news",
+  "name": "Euronews",
+  "url": "https://www.euronews.com/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "re-crea",
+  "category": "real-estate",
+  "name": "CREA",
+  "url": "https://www.crea.ca/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "re-fhfa",
+  "category": "real-estate",
+  "name": "FHFA",
+  "url": "https://www.fhfa.gov/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "re-jchs",
+  "category": "real-estate",
+  "name": "Harvard JCHS",
+  "url": "https://www.jchs.harvard.edu/feed",
+  "parser": "feed"
+ },
+ {
+  "id": "re-urban",
+  "category": "real-estate",
+  "name": "Urban Institute",
+  "url": "https://www.urban.org/rss.xml",
+  "parser": "feed"
+ },
+ {
+  "id": "re-mba",
+  "category": "real-estate",
+  "name": "Mortgage Bankers Assoc",
+  "url": "https://www.mba.org/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "trn-apta",
+  "category": "transit",
+  "name": "APTA",
+  "url": "https://www.apta.com/rss",
+  "parser": "feed"
+ },
+ {
+  "id": "trn-intelligent",
+  "category": "transit",
+  "name": "Intelligent Transport",
+  "url": "https://www.intelligenttransport.com/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "trn-globalrail",
+  "category": "transit",
+  "name": "Global Railway Review",
+  "url": "https://www.globalrailwayreview.com/feed/",
+  "parser": "feed"
+ },
+ {
+  "id": "trn-railjournal",
+  "category": "transit",
+  "name": "Rail Journal",
+  "url": "https://www.railjournal.com/rss",
+  "parser": "feed"
+ }
+]

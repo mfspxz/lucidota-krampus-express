@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Candidate source URLs for the 144-scraper Krampus Express fleet.
+Each entry: (id, category, name, url, parser). Verify with verify_urls.sh before embedding."""
+import json, os
+
+SOURCES = [
+# ---------------- news (krx-005) ----------------
+("news-cbc-top","news","CBC Top Stories","https://www.cbc.ca/webfeed/rss/rss-topstories","feed"),
+("news-cbc-bc","news","CBC British Columbia","https://www.cbc.ca/webfeed/rss/rss-bc","feed"),
+("news-bbc-world","news","BBC World","https://feeds.bbci.co.uk/news/world/rss.xml","feed"),
+("news-npr","news","NPR News","https://feeds.npr.org/1001/rss.xml","feed"),
+("news-guardian-world","news","Guardian World","https://www.theguardian.com/world/rss","feed"),
+("news-aljazeera","news","Al Jazeera All News","https://www.aljazeera.com/xml/rss/all.xml","feed"),
+("news-dw","news","Deutsche Welle All","https://rss.dw.com/rdf/rss-en-all","feed"),
+("news-propublica","news","ProPublica","https://www.propublica.org/feeds/propublica/main","feed"),
+("news-tyee","news","The Tyee","https://thetyee.ca/rss.xml","feed"),
+("news-straight","news","Georgia Straight","https://www.straight.com/rss.xml","feed"),
+("news-ap","news","AP Top News","https://apnews.com/hub/ap-top-news?output=rss","feed"),
+("news-democracy-now","news","Democracy Now","https://www.democracynow.org/democracynow.rss","feed"),
+# ---------------- gov-data (krx-006) ----------------
+("govdata-usgs-quake","gov-data","USGS Earthquakes (M1+ 20)","https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=20&orderby=time","json_api"),
+("govdata-fedregister","gov-data","US Federal Register Articles","https://www.federalregister.gov/api/v1/articles.json?per_page=20&order=newest","json_api"),
+("govdata-worldbank-pop","gov-data","World Bank Population Indicator","https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20","json_api"),
+("govdata-socrata-catalog","gov-data","Socrata Open Data Catalog","https://api.us.socrata.com/api/catalog/v1?limit=20","json_api"),
+("govdata-nyc-views","gov-data","NYC Open Data Catalog","https://data.cityofnewyork.us/api/views.json?limit=20","json_api"),
+("govdata-ckan-us","gov-data","data.gov CKAN Package Search","https://catalog.data.gov/api/3/action/package_search?q=housing&rows=20","json_api"),
+("govdata-ckan-canada","gov-data","Canada Open Data Packages","https://open.canada.ca/data/api/3/action/package_search?q=transit&rows=20","json_api"),
+("govdata-ckan-bc","gov-data","BC Data Catalogue Packages","https://catalogue.data.gov.bc.ca/api/3/action/package_search?q=water&rows=20","json_api"),
+("govdata-ckan-vancouver","gov-data","Vancouver Open Data Packages","https://opendata.vancouver.ca/api/3/action/package_search?q=parks&rows=20","json_api"),
+("govdata-gbif","gov-data","GBIF Species Search","https://api.gbif.org/v1/species/search?q=corvus&limit=20","json_api"),
+("govdata-dataeuropa","gov-data","data.europa.eu Datasets","https://data.europa.eu/api/hub/search/datasets?query=&limit=20","json_api"),
+("govdata-openfda","gov-data","openFDA Drug Adverse Events","https://api.fda.gov/drug/event.json?limit=5","json_api"),
+# ---------------- grants (krx-007) ----------------
+("grants-candid-blog","grants","Candid Philanthropy Blog","https://blog.candid.org/feed/","feed"),
+("grants-pnd","grants","Philanthropy News Digest","https://philanthropynewsdigest.org/news/feed","feed"),
+("grants-fundsforngos","grants","FundsforNGOs Latest","https://fundsforngos.org/feed/","feed"),
+("grants-mitacs","grants","Mitacs News","https://www.mitacs.ca/feed/","feed"),
+("grants-nserc","grants","NSERC News","https://www.nserc-crsng.gc.ca/rss/rss-eng.asp","feed"),
+("grants-canada-news","grants","Canada.ca ISED News","https://www.canada.ca/en/news/advanced-news-search/news-results.html","text"),
+("grants-grantwatch","grants","GrantWatch Grants News","https://www.grantwatch.com/grantnews/feed/","feed"),
+("grants-devex","grants","Devex Funding News","https://www.devex.com/news/feed","feed"),
+("grants-sshrc","grants","SSHRC News","https://www.sshrc-crsh.gc.ca/rss/rss-eng.aspx","feed"),
+("grants-cihr","grants","CIHR News","https://cihr-irsc.gc.ca/rss/rss_e.xml","feed"),
+("grants-vancouver-fdn","grants","Vancouver Foundation News","https://www.vancouverfoundation.ca/feed","feed"),
+("grants-ec","grants","Environment Canada Funding","https://www.canada.ca/en/environment-climate-change/news.html","text"),
+# ---------------- real-estate (krx-008) ----------------
+("re-housingwire","real-estate","HousingWire","https://www.housingwire.com/rss/","feed"),
+("re-curbed","real-estate","Curbed","https://www.curbed.com/rss/index.xml","feed"),
+("re-canadian-real-estate","real-estate","Canadian Real Estate Magazine","https://www.canadianrealestatemagazine.ca/rss/","feed"),
+("re-cmhc","real-estate","CMHC News","https://www.cmhc-schl.gc.ca/en/media-newsroom/news-releases","text"),
+("re-zillow-research","real-estate","Zillow Research","https://www.zillow.com/research/feed/","feed"),
+("re-redfin-news","real-estate","Redfin News","https://www.redfin.com/news/feed/","feed"),
+("re-bcrea","real-estate","BC Real Estate Association","https://www.bcrea.bc.ca/feed/","feed"),
+("re-creb","real-estate","CREB News","https://www.creb.com/News/","text"),
+("re-strongtowns","real-estate","Strong Towns","https://www.strongtowns.org/rss.xml","feed"),
+("re-shelterforce","real-estate","Shelterforce","https://shelterforce.org/feed/","feed"),
+("re-vancouver-housing","real-estate","Vancouver Housing Data (CKAN)","https://opendata.vancouver.ca/api/3/action/package_search?q=housing&rows=20","json_api"),
+("re-census-housing","real-estate","US Census Housing Vacancies","https://api.census.gov/data/2023/acs/acs5?get=NAME,B25002_001E&for=state:*","json_api"),
+# ---------------- marketplace (krx-009) ----------------
+("mkt-rfd","marketplace","RedFlagDeals Hot Deals","https://forums.redflagdeals.com/feed/forum/9","feed"),
+("mkt-slickdeals","marketplace","Slickdeals Popular","https://slickdeals.net/newsearch.php?firstonly=1&pp=20&sort=newest&rating=popular&rss=1","feed"),
+("mkt-bensbargains","marketplace","Ben's Bargains","https://bensbargains.com/rss/","feed"),
+("mkt-dealnews","marketplace","dealnews","https://dealnews.com/rss/","feed"),
+("mkt-kinja-deals","marketplace","Kinja Deals","https://kinjadeals.com/rss","feed"),
+("mkt-gcsurplus","marketplace","GCSurplus Featured","https://www.gcsurplus.ca/mn-eng.cfm?snc=wfsav&v=1","text"),
+("mkt-govdeals","marketplace","GovDeals Newest","https://www.govdeals.com/index.cfm?fa=Main.AdvSearchResultsNewest","text"),
+("mkt-ebay-deals","marketplace","eBay Daily Deals RSS","https://www.ebay.com/sch/ebayadvsearch/?_rss=1","feed"),
+("mkt-camel","marketplace","camelcamelcamel Blog","https://camelcamelcamel.com/blog/feed","feed"),
+("mkt-retailmenot","marketplace","RetailMeNot Blog","https://www.retailmenot.com/blog/feed/","feed"),
+("mkt-bradsdeals","marketplace","Brad's Deals","https://www.bradsdeals.com/rss","feed"),
+("mkt-dansdeals","marketplace","Dan's Deals","https://www.dansdeals.com/feed/","feed"),
+# ---------------- events (krx-010) ----------------
+("evt-miss604","events","Miss604 Vancouver Events","https://miss604.com/feed/","feed"),
+("evt-sfu","events","SFU News & Events","https://www.sfu.ca/sfunews/stories.feed","feed"),
+("evt-ubc","events","UBC News","https://news.ubc.ca/feed/","feed"),
+("evt-vag","events","Vancouver Art Gallery","https://www.vanartgallery.bc.ca/feed/","feed"),
+("evt-vpl","events","Vancouver Public Library News","https://www.vpl.ca/news/feed","feed"),
+("evt-vancouver-opera","events","Vancouver Opera","https://www.vancouveropera.ca/feed/","feed"),
+("evt-push-festival","events","PuSh Festival","https://pushfestival.ca/feed/","feed"),
+("evt-billboard-events","events","Billboard Events","https://www.billboard.com/feed/","feed"),
+("evt-viff","events","VIFF News","https://viff.org/feed/","feed"),
+("evt-science-world","events","Science World News","https://www.scienceworld.ca/feed/","feed"),
+("evt-vanfolkfest","events","Vancouver Folk Fest","https://thefestival.bc.ca/feed/","feed"),
+("evt-dancehouse","events","DanceHouse","https://www.dancehouse.ca/feed/","feed"),
+# ---------------- transit (krx-011) ----------------
+("trn-buzzer","transit","TransLink Buzzer Blog","https://buzzer.translink.ca/feed/","feed"),
+("trn-translink-alerts","transit","TransLink Service Alerts","https://www.translink.ca/alerts/rss","feed"),
+("trn-transitapp-blog","transit","Transit App Blog","https://blog.transitapp.com/rss/","feed"),
+("trn-humantransit","transit","Human Transit","https://humantransit.org/feed","feed"),
+("trn-streetsblog","transit","Streetsblog USA","https://usa.streetsblog.org/feed","feed"),
+("trn-railway-news","transit","Railway News","https://www.railway-technology.com/feed/","feed"),
+("trn-transit-cost","transit","Transit Costs Project","https://transitcosts.com/feed.xml","feed"),
+("trn-ttc-gtfs","transit","TTC GTFS Static","https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/ttc-routes-and-schedules","text"),
+("trn-translink-gtfs","transit","TransLink GTFS Static","https://gtfs.translink.ca/static/latest","text"),
+("trn-mta-gtfs","transit","MTA Subway GTFS Static","http://web.mta.info/developers/data/nyct/subway/google_transit.zip","text"),
+("trn-bcferries","transit","BC Ferries Service Notices","https://www.bcferries.com/rss/service-notices","feed"),
+("trn-viarail","transit","VIA Rail News","https://www.viarail.ca/en/news/feed","feed"),
+# ---------------- weather (krx-012) ----------------
+("wx-ec-vancouver","weather","EC Vancouver","https://weather.gc.ca/rss/city/bc-74_e.xml","feed"),
+("wx-ec-victoria","weather","EC Victoria","https://weather.gc.ca/rss/city/bc-85_e.xml","feed"),
+("wx-ec-whistler","weather","EC Whistler","https://weather.gc.ca/rss/city/bc-79_e.xml","feed"),
+("wx-ec-kelowna","weather","EC Kelowna","https://weather.gc.ca/rss/city/bc-20_e.xml","feed"),
+("wx-ec-toronto","weather","EC Toronto","https://weather.gc.ca/rss/city/on-143_e.xml","feed"),
+("wx-ec-montreal","weather","EC Montreal","https://weather.gc.ca/rss/city/qc-147_e.xml","feed"),
+("wx-om-vancouver","weather","Open-Meteo Vancouver","https://api.open-meteo.com/v1/forecast?latitude=49.28&longitude=-123.12&current=temperature_2m,weather_code&timezone=America%2FVancouver","json_api"),
+("wx-om-newwest","weather","Open-Meteo New Westminster","https://api.open-meteo.com/v1/forecast?latitude=49.20&longitude=-122.91&current=temperature_2m,weather_code&timezone=America%2FVancouver","json_api"),
+("wx-om-victoria","weather","Open-Meteo Victoria","https://api.open-meteo.com/v1/forecast?latitude=48.43&longitude=-123.36&current=temperature_2m,weather_code&timezone=America%2FVancouver","json_api"),
+("wx-om-calgary","weather","Open-Meteo Calgary","https://api.open-meteo.com/v1/forecast?latitude=51.05&longitude=-114.06&current=temperature_2m,weather_code&timezone=America%2FEdmonton","json_api"),
+("wx-om-toronto","weather","Open-Meteo Toronto","https://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m,weather_code&timezone=America%2FToronto","json_api"),
+("wx-om-montreal","weather","Open-Meteo Montreal","https://api.open-meteo.com/v1/forecast?latitude=45.50&longitude=-73.57&current=temperature_2m,weather_code&timezone=America%2FToronto","json_api"),
+# ---------------- legal (krx-013) ----------------
+("leg-eff","legal","EFF Deeplinks","https://www.eff.org/rss/updates.xml","feed"),
+("leg-techdirt","legal","Techdirt","https://www.techdirt.com/feed/","feed"),
+("leg-scotusblog","legal","SCOTUSblog","https://www.scotusblog.com/feed/","feed"),
+("leg-bccla","legal","BCCLA News","https://bccla.org/feed/","feed"),
+("leg-cippic","legal","CIPPIC News","https://cippic.ca/feed","feed"),
+("leg-fedregister-rules","legal","Federal Register Rules","https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest&conditions%5Btype%5D%5B%5D=RULE","json_api"),
+("leg-canada-justice","legal","Justice Canada News","https://www.canada.ca/en/department-justice/news.html","text"),
+("leg-bclaws","legal","BC Laws Updates","https://www.bclaws.gov.bc.ca/rss/whatsnew.xml","feed"),
+("leg-scc","legal","SCC Judgments","https://www.scc-csc.ca/judgments-jugements/rss/eng.xml","feed"),
+("leg-parl-bills","legal","Parliament Bills","https://www.parl.ca/legisinfo/rss/bills.xml","feed"),
+("leg-aclu","legal","ACLU News","https://www.aclu.org/feed","feed"),
+("leg-lawfare","legal","Lawfare","https://www.lawfaremedia.org/rss.xml","feed"),
+# ---------------- tech (krx-014) ----------------
+("tech-hn-front","tech","Hacker News Front","https://hnrss.org/frontpage","feed"),
+("tech-hn-new","tech","Hacker News Newest","https://hnrss.org/newest","feed"),
+("tech-lobsters","tech","Lobsters","https://lobste.rs/rss","feed"),
+("tech-ars","tech","Ars Technica","https://feeds.arstechnica.com/arstechnica/index","feed"),
+("tech-verge","tech","The Verge","https://www.theverge.com/rss/index.xml","feed"),
+("tech-techcrunch","tech","TechCrunch","https://techcrunch.com/feed/","feed"),
+("tech-wired","tech","Wired","https://www.wired.com/feed/rss","feed"),
+("tech-mittr","tech","MIT Tech Review","https://www.technologyreview.com/feed/","feed"),
+("tech-githubblog","tech","GitHub Blog","https://github.blog/feed/","feed"),
+("tech-rustblog","tech","Rust Blog","https://blog.rust-lang.org/feed.xml","feed"),
+("tech-cfblog","tech","Cloudflare Blog","https://blog.cloudflare.com/rss/","feed"),
+("tech-soblog","tech","Stack Overflow Blog","https://stackoverflow.blog/feed/","feed"),
+# ---------------- jobs (krx-015) ----------------
+("job-remoteok","jobs","RemoteOK","https://remoteok.com/rss","feed"),
+("job-wwr-prog","jobs","We Work Remotely Programming","https://weworkremotely.com/categories/remote-programming-jobs.rss","feed"),
+("job-wwr-design","jobs","We Work Remotely Design","https://weworkremotely.com/categories/remote-design-jobs.rss","feed"),
+("job-workingnomads","jobs","Working Nomads","https://www.workingnomads.com/jobs.rss","feed"),
+("job-authentic","jobs","Authentic Jobs","https://authenticjobs.com/rss/custom.php?pey=1","feed"),
+("job-hn-hiring","jobs","HN Who Is Hiring (search)","https://hnrss.org/newest?q=%22who+is+hiring%22&points=10","feed"),
+("job-bc-gov","jobs","BC Gov Careers","https://www2.gov.bc.ca/gov/content/careers-myhr/job-seekers","text"),
+("job-canada-psc","jobs","GC Jobs","https://www.canada.ca/en/public-service-commission/jobs/services/gc-jobs.html","text"),
+("job-jobbank","jobs","Job Bank Canada","https://www.jobbank.gc.ca/findajob","text"),
+("job-yc","jobs","YC Jobs","https://www.ycombinator.com/jobs/feed","feed"),
+("job-wellfound","jobs","Wellfound Startup Jobs","https://wellfound.com/jobs.rss","feed"),
+("job-ottawa-u","jobs","uOttawa Careers","https://www.uottawa.ca/human-resources/rss","feed"),
+# ---------------- community (krx-016) ----------------
+("com-reddit-van","community","r/vancouver","https://www.reddit.com/r/vancouver/.rss","feed"),
+("com-reddit-bc","community","r/britishcolumbia","https://www.reddit.com/r/britishcolumbia/.rss","feed"),
+("com-reddit-newwest","community","r/NewWestminster","https://www.reddit.com/r/NewWestminster/.rss","feed"),
+("com-reddit-vanhousing","community","r/vancouverhousing","https://www.reddit.com/r/vancouverhousing/.rss","feed"),
+("com-miss604","community","Miss604 Community","https://miss604.com/feed/","feed"),
+("com-via","community","Vancouver Is Awesome","https://www.vancouverisawesome.com/rss","feed"),
+("com-dailyhive","community","Daily Hive Vancouver","https://dailyhive.com/rss/vancouver","feed"),
+("com-newwestrecord","community","New West Record","https://www.newwestrecord.ca/rss","feed"),
+("com-burnabynow","community","Burnaby Now","https://www.burnabynow.com/rss","feed"),
+("com-vancouver-need","community","Vancouver Need","https://vancouver.need.to/feed/","feed"),
+("com-hackvan","community","HackVan","https://hackvan.com/feed/","feed"),
+("com-vhs","community","Vancouver Hack Space","https://vanhack.ca/feed/","feed"),
+]
+
+ALTERNATES = [
+("news-cbc-top","https://www.cbc.ca/rssfeed/"),
+("news-ap","https://feeds.apnews.com/apf-topnews?output=rss"),
+("mkt-slickdeals","https://slickdeals.net/forums/feed.php"),
+("job-wwr-prog","https://weworkremotely.com/remote-jobs.rss"),
+("evt-sfu","https://www.sfu.ca/sfunews/stories.rss"),
+("leg-scc","https://decisions.scc-csc.ca/scc-csc/scc-csc/en/rss/rss.xml"),
+("com-dailyhive","https://dailyhive.com/vancouver/feed"),
+]
+
+if __name__ == "__main__":
+    assert len(SOURCES) == 144, f"expected 144, got {len(SOURCES)}"
+    cats = {}
+    for s in SOURCES:
+        cats[s[1]] = cats.get(s[1], 0) + 1
+    assert all(v == 12 for v in cats.values()), cats
+    ids = [s[0] for s in SOURCES]
+    assert len(set(ids)) == 144, "duplicate ids"
+    out = [{"id": i, "category": c, "name": n, "url": u, "parser": p} for (i, c, n, u, p) in SOURCES]
+    os.makedirs(os.path.expanduser("~/workspace/krampus-express/tools"), exist_ok=True)
+    with open(os.path.expanduser("~/workspace/krampus-express/tools/sources-candidates.json"), "w") as f:
+        json.dump(out, f, indent=1)
+    print(f"wrote {len(out)} candidates, categories: {cats}")

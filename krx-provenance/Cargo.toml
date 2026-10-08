@@ -1,0 +1,10 @@
+[package]
+name = "krx-provenance"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+krx-core = { path = "../krx-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
