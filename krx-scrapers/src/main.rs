@@ -1,8 +1,9 @@
 //! krx-run: run the scraper fleet.
 //!
-//! Usage: krx-run [--batch <category>] [--out <dir>]
+//! Usage: krx-run [--batch <category>] [--out <dir>] [--workers <n>]
 //!
-//! Fetches every enabled scraper through the polite client, writes:
+//! Fetches every enabled scraper through the polite client (parallel
+//! worker pool, RAM-grounded sizing), writes:
 //! - receipts.jsonl   (one receipt per fetch)
 //! - items.jsonl      (deduped items)
 //! - provenance.jsonl (item -> receipt linkage)
@@ -12,6 +13,7 @@ use krx_core::KrampusClient;
 use std::fs::OpenOptions;
 use std::io::Write;
 use std::path::PathBuf;
+use std::sync::Arc;
 
 fn append_jsonl(path: &PathBuf, v: &serde_json::Value) {
     let mut f = OpenOptions::new()
@@ -26,6 +28,7 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     let mut batch: Option<String> = None;
     let mut out = PathBuf::from("out");
+    let mut workers_arg: Option<usize> = None;
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
@@ -37,6 +40,10 @@ fn main() {
                 out = PathBuf::from(&args[i + 1]);
                 i += 2;
             }
+            "--workers" => {
+                workers_arg = Some(args[i + 1].parse().expect("--workers <n>"));
+                i += 2;
+            }
             _ => i += 1,
         }
     }
@@ -46,19 +53,33 @@ fn main() {
         Some(b) => krx_scrapers::batch(b),
         None => krx_scrapers::all_sources(),
     };
-    println!("krx-run: {} scrapers{}", specs.len(), batch.as_ref().map(|b| format!(" (batch {b})")).unwrap_or_default());
+    let enabled: Vec<krx_core::SourceSpec> =
+        specs.into_iter().filter(|s| s.enabled).collect();
+    println!("krx-run: {} scrapers{}", enabled.len(), batch.as_ref().map(|b| format!(" (batch {b})")).unwrap_or_default());
 
-    let client = KrampusClient::new().expect("client");
+    let (n_workers, mem_mb) = match workers_arg {
+        Some(n) => (n.max(1), None),
+        None => krx_scrapers::workers::ram_grounded_worker_count(),
+    };
+    match mem_mb {
+        Some(mb) => println!(
+            "workers={n_workers} (MemAvailable {mb} MB / {} MB per worker)",
+            krx_scrapers::workers::MB_PER_WORKER
+        ),
+        None => println!("workers={n_workers} (RAM unreadable, explicit or fallback)"),
+    }
+
+    let client = Arc::new(KrampusClient::new().expect("client"));
+    let results = krx_scrapers::workers::run_parallel(enabled, n_workers, move |spec| {
+        client.fetch(spec)
+    });
+
     let mut dedup = krx_dedup::DedupStore::load(&out.join("seen.jsonl"));
     let mut ok = 0usize;
     let mut failed = 0usize;
     let mut items_new = 0usize;
 
-    for spec in &specs {
-        if !spec.enabled {
-            continue;
-        }
-        let res = client.fetch(spec);
+    for (spec, res) in &results {
         let r = &res.receipt;
         let success = r.error.is_none() && r.status_code.map(|s| (200..300).contains(&s)).unwrap_or(false);
         if success {
@@ -91,5 +112,5 @@ fn main() {
         );
     }
 
-    println!("----\nscrapers={} ok={} failed={} new_items={}", specs.len(), ok, failed, items_new);
+    println!("----\nscrapers={} ok={} failed={} new_items={} workers={}", results.len(), ok, failed, items_new, n_workers);
 }

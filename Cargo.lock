@@ -798,6 +798,7 @@ dependencies = [
 name = "krx-scrapers"
 version = "0.1.0"
 dependencies = [
+ "chrono",
  "krx-core",
  "krx-dedup",
  "krx-provenance",

@@ -21,6 +21,8 @@
 use krx_core::source::{AccessBasis, ParserKind, SourceSpec};
 use serde::{Deserialize, Serialize};
 
+pub mod workers;
+
 /// Embedded, verified source table. Rebuild with tools/verify_urls.py.
 const SOURCES_JSON: &str = include_str!("../data/sources.json");
 

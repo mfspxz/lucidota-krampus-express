@@ -31,7 +31,13 @@ Rust-first scraper framework + 144-scraper fleet. Built 2026-10-06 (krx-001..022
 cargo build --release
 ./target/release/krx-run --out out            # all 144
 ./target/release/krx-run --batch weather --out out/weather
+./target/release/krx-run --workers 8 --out out # explicit worker count
 ```
+
+Worker sizing is RAM-grounded: `workers = clamp(MemAvailable_MB / 256, 1, 32)`
+(see `krx-scrapers/src/workers.rs`). Default is derived from `/proc/meminfo`;
+`--workers` overrides. Per-host politeness is shared across all workers —
+rate limits, crawl delays, and backoff stay coordinated.
 
 Outputs: `receipts.jsonl` (one per fetch), `items.jsonl` (deduped), `provenance.jsonl`, `seen.jsonl`.
 

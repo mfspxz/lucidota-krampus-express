@@ -9,6 +9,7 @@ krx-provenance = { path = "../krx-provenance" }
 krx-dedup = { path = "../krx-dedup" }
 serde = { workspace = true }
 serde_json = { workspace = true }
+chrono = { workspace = true }
 
 [[bin]]
 name = "krx-run"
