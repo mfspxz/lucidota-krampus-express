@@ -26,15 +26,29 @@ impl DedupStore {
     }
 
     /// Load a persisted seen-set (JSONL, one id per line). Missing file = empty.
+    /// Malformed lines (not 64-hex) are rejected and counted — fail closed
+    /// on corrupt state rather than silently accepting garbage. (RT-A2-003)
     pub fn load(path: &Path) -> Self {
         let mut s = DedupStore::new();
         s.path = Some(path.to_path_buf());
         if let Ok(text) = std::fs::read_to_string(path) {
+            let mut rejected = 0u32;
             for line in text.lines() {
                 let id = line.trim();
-                if !id.is_empty() {
-                    s.seen.insert(id.to_string());
+                if id.is_empty() {
+                    continue;
                 }
+                if is_valid_id(id) {
+                    s.seen.insert(id.to_string());
+                } else {
+                    rejected += 1;
+                }
+            }
+            if rejected > 0 {
+                eprintln!(
+                    "krx-dedup: rejected {rejected} malformed seen-set lines in {}",
+                    path.display()
+                );
             }
         }
         s
@@ -62,6 +76,11 @@ impl DedupStore {
     pub fn is_empty(&self) -> bool {
         self.seen.is_empty()
     }
+}
+
+/// Content IDs are blake2b-256 hex: exactly 64 lowercase hex chars.
+fn is_valid_id(id: &str) -> bool {
+    id.len() == 64 && id.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
 impl Default for DedupStore {
@@ -95,6 +114,19 @@ mod tests {
         drop(d);
         let mut d2 = DedupStore::load(&path);
         assert!(!d2.check_new(&a));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn rejects_malformed_ids_on_load() {
+        let dir = std::env::temp_dir().join(format!("krx-dedup-bad-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("seen.jsonl");
+        // one valid id, one garbage, one empty
+        let valid = "a".repeat(64);
+        std::fs::write(&path, format!("{valid}\nNOT-A-VALID-ID\n\nshort\n")).unwrap();
+        let d = DedupStore::load(&path);
+        assert_eq!(d.len(), 1, "only the valid 64-hex id should load");
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

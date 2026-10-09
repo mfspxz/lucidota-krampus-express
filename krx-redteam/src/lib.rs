@@ -13,7 +13,7 @@
 //! Success criteria: no panic, no hang, bounded memory (body cap honored),
 //! parser returns empty or partial items, receipt path still works.
 
-use krx_core::item::{parse_feed, parse_html_list, parse_json_api};
+use krx_core::item::{parse_feed, parse_html_list, parse_json_api, parse_sitemap};
 
 /// Run the full adversarial battery. Returns (passed, failed, notes).
 pub fn run_battery() -> (usize, usize, Vec<String>) {
@@ -33,6 +33,8 @@ pub fn run_battery() -> (usize, usize, Vec<String>) {
         ("POISON-HTML bad selector", Box::new(poison_html_bad_selector)),
         ("HOSTILE empty body all parsers", Box::new(hostile_empty)),
         ("HOSTILE binary body text path", Box::new(hostile_binary)),
+        ("POISON-SITEMAP loc bomb", Box::new(poison_sitemap_bomb)),
+        ("POISON-SITEMAP malformed", Box::new(poison_sitemap_malformed)),
     ];
 
     for (name, case) in cases {
@@ -155,6 +157,24 @@ fn hostile_binary() -> bool {
     true
 }
 
+fn poison_sitemap_bomb() -> bool {
+    // 100k loc entries: must be bounded at 5000, not blow up
+    let mut x = String::from("<urlset>");
+    for i in 0..100_000 {
+        x.push_str(&format!("<url><loc>https://e.com/p{i}</loc></url>"));
+    }
+    x.push_str("</urlset>");
+    let items = parse_sitemap("rt", x.as_bytes());
+    items.len() <= 5000
+}
+
+fn poison_sitemap_malformed() -> bool {
+    let _ = parse_sitemap("rt", b"<urlset><loc>unclosed");
+    let _ = parse_sitemap("rt", b"<urlset><loc>https://e.com/a</loc><loc>");
+    let _ = parse_sitemap("rt", &[0xff, 0xfe, 0x3c, 0x6c, 0x6f, 0x63, 0x3e]);
+    true // survival = pass
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -166,7 +186,7 @@ mod tests {
             println!("{n}");
         }
         assert_eq!(failed, 0, "red-team battery must be clean");
-        assert!(passed >= 10);
+        assert!(passed >= 12);
     }
 
     #[test]
@@ -176,5 +196,6 @@ mod tests {
         let _ = krx_core::source::ParserKind::JsonApi;
         let _ = krx_core::source::ParserKind::HtmlList;
         let _ = krx_core::source::ParserKind::Text;
+        let _ = krx_core::source::ParserKind::Sitemap;
     }
 }

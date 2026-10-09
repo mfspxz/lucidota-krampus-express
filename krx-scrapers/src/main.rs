@@ -14,17 +14,38 @@
 
 use krx_core::KrampusClient;
 use std::fs::OpenOptions;
-use std::io::Write;
+use std::io::{BufWriter, Write};
 use std::path::PathBuf;
 use std::sync::Arc;
 
-fn append_jsonl(path: &PathBuf, v: &serde_json::Value) {
-    let mut f = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(path)
-        .expect("open jsonl");
-    writeln!(f, "{}", serde_json::to_string(v).expect("json")).expect("write");
+/// Buffered JSONL writer: held open for the whole run. The old per-line
+/// open/append/close did 3 syscalls per receipt and per item — with 144
+/// scrapers and thousands of items that dominated wall-clock on slow disks.
+struct JsonlWriter {
+    inner: BufWriter<std::fs::File>,
+}
+
+impl JsonlWriter {
+    fn open(path: &PathBuf) -> Self {
+        let f = OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(path)
+            .expect("open jsonl");
+        JsonlWriter {
+            inner: BufWriter::with_capacity(64 * 1024, f),
+        }
+    }
+
+    fn write(&mut self, v: &serde_json::Value) {
+        let s = serde_json::to_string(v).expect("json");
+        self.inner.write_all(s.as_bytes()).expect("write");
+        self.inner.write_all(b"\n").expect("write");
+    }
+
+    fn flush(&mut self) {
+        self.inner.flush().expect("flush");
+    }
 }
 
 fn main() {
@@ -101,22 +122,38 @@ fn main() {
     let mut failed = 0usize;
     let mut items_new = 0usize;
 
+    let mut receipts_w = JsonlWriter::open(&out.join("receipts.jsonl"));
+    let mut items_w = JsonlWriter::open(&out.join("items.jsonl"));
+    let mut prov_w = JsonlWriter::open(&out.join("provenance.jsonl"));
+
+    // Hash chain: each receipt links to the previous receipt's id.
+    // Deletion/reordering of receipts.jsonl is detectable via verify_chain. (RT-A2-001)
+    let mut prev_receipt_id: Option<String> = None;
+
     for (spec, res) in &results {
-        let r = &res.receipt;
+        let mut r = res.receipt.clone();
+        if let Some(prev) = &prev_receipt_id {
+            r = r.with_prev(prev);
+        }
+        prev_receipt_id = Some(r.receipt_id.clone());
         let success = r.error.is_none() && r.status_code.map(|s| (200..300).contains(&s)).unwrap_or(false);
         if success {
             ok += 1;
         } else {
             failed += 1;
         }
-        append_jsonl(&out.join("receipts.jsonl"), &serde_json::to_value(r).unwrap());
+        receipts_w.write(&serde_json::to_value(&r).unwrap());
         for item in &res.items {
             if dedup.check_new(item) {
                 items_new += 1;
-                let prov = krx_provenance::Provenance::from_fetch(item, r, None, None);
-                append_jsonl(&out.join("items.jsonl"), &serde_json::to_value(item).unwrap());
-                append_jsonl(
-                    &out.join("provenance.jsonl"),
+                let prov = krx_provenance::Provenance::from_fetch(
+                    item,
+                    &r,
+                    res.etag.clone(),
+                    res.last_modified.clone(),
+                );
+                items_w.write(&serde_json::to_value(item).unwrap());
+                prov_w.write(
                     &serde_json::to_value(&krx_provenance::ProvenancedItem {
                         item: item.clone(),
                         provenance: prov,
@@ -133,6 +170,9 @@ fn main() {
             r.error.as_deref().unwrap_or("")
         );
     }
+    receipts_w.flush();
+    items_w.flush();
+    prov_w.flush();
 
     println!("----\nscrapers={} ok={} failed={} new_items={} workers={}", results.len(), ok, failed, items_new, n_workers);
 }

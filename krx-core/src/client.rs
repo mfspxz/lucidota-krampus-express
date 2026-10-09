@@ -8,7 +8,7 @@
 //! with Cloudflare-challenge retry (his cloudscraper design, ported).
 
 use crate::banmath::BanMath;
-use crate::item::{parse_feed, parse_html_list, parse_json_api, Item};
+use crate::item::{parse_feed, parse_html_list, parse_json_api, parse_sitemap, Item};
 use crate::politeness::{Politeness, RobotsDecision, ThrottleConfig};
 use crate::receipt::Receipt;
 use crate::sneak::{is_challenge_page, SneakSession};
@@ -16,7 +16,7 @@ use crate::source::{AccessBasis, ParserKind, SourceSpec};
 use crate::{FRAMEWORK_VERSION, USER_AGENT};
 use chrono::Utc;
 use std::io::Read;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, RwLock};
 use std::time::{Duration, Instant};
 
 /// Hard cap on response body size: 2 MiB. Anything larger is truncated and
@@ -38,6 +38,10 @@ pub enum FetchError {
 pub struct FetchResult {
     pub receipt: Receipt,
     pub items: Vec<Item>,
+    /// ETag from the response, if the server sent one (provenance).
+    pub etag: Option<String>,
+    /// Last-Modified from the response, if the server sent one (provenance).
+    pub last_modified: Option<String>,
 }
 
 thread_local! {
@@ -48,30 +52,22 @@ thread_local! {
 pub struct KrampusClient {
     http: reqwest::blocking::Client,
     throttle: Arc<Politeness>,
-    ban_math: Arc<Mutex<BanMath>>,
+    // RwLock: suggested_delay (read) dominates; reads parallelize across
+    // workers instead of serializing on a Mutex. (RT-A2-005)
+    ban_math: Arc<RwLock<BanMath>>,
     sneak: bool,
 }
 
 fn build_http(user_agent: &str) -> Result<reqwest::blocking::Client, reqwest::Error> {
     // Honor the sandbox egress proxy like curl/python do: reqwest is built
     // with default-features=false (no implicit env-proxy pickup), so we
-    // wire HTTP(S)_PROXY explicitly. Credentials stay in env, never in code.
-    let mut builder = reqwest::blocking::Client::builder()
+    // wire HTTP(S)_PROXY explicitly via the shared helper.
+    let builder = reqwest::blocking::Client::builder()
         .user_agent(user_agent)
         .timeout(Duration::from_secs(25))
         .connect_timeout(Duration::from_secs(10))
         .redirect(reqwest::redirect::Policy::limited(5));
-    for var in ["https_proxy", "HTTPS_PROXY", "http_proxy", "HTTP_PROXY"] {
-        if let Ok(val) = std::env::var(var) {
-            if !val.is_empty() {
-                if let Ok(proxy) = reqwest::Proxy::all(&val) {
-                    builder = builder.proxy(proxy);
-                }
-                break;
-            }
-        }
-    }
-    builder.build()
+    crate::with_egress_proxy(builder).build()
 }
 
 impl KrampusClient {
@@ -85,7 +81,7 @@ impl KrampusClient {
         Ok(KrampusClient {
             http: build_http(USER_AGENT)?,
             throttle: Arc::new(Politeness::with_config(config)),
-            ban_math: Arc::new(Mutex::new(BanMath::new())),
+            ban_math: Arc::new(RwLock::new(BanMath::new())),
             sneak: false,
         })
     }
@@ -106,7 +102,7 @@ impl KrampusClient {
         self.throttle()
     }
 
-    pub fn ban_math(&self) -> Arc<Mutex<BanMath>> {
+    pub fn ban_math(&self) -> Arc<RwLock<BanMath>> {
         Arc::clone(&self.ban_math)
     }
 
@@ -160,7 +156,7 @@ impl KrampusClient {
                 let (decision, throttle_wait) = self.throttle.check(&spec.url);
                 let ban_wait = self
                     .ban_math
-                    .lock()
+                    .read()
                     .expect("banmath lock")
                     .suggested_delay(&spec.url);
                 let allowed = matches!(decision, RobotsDecision::Allowed | RobotsDecision::UnknownAllow)
@@ -191,15 +187,38 @@ impl KrampusClient {
             return FetchResult {
                 receipt,
                 items: Vec::new(),
+                etag: None,
+                last_modified: None,
             };
         }
         self.throttle.mark_request(&spec.url);
 
-        let (status, body, err) = self.get_body(&spec.url);
-        let challenged = status == Some(403) && is_challenge_page(&body);
+        // Retry on TRANSPORT failures only (no HTTP response received).
+        // HTTP error statuses are server answers — ban math owns those,
+        // retrying them would hammer a struggling server and poison the
+        // rate signal. Backoff: 1s, 2s between attempts.
+        let (status, body, err, etag, last_modified, attempts) = {
+            let mut attempts = 0u32;
+            let mut last = (None, Vec::new(), None, None, None);
+            for attempt in 0..3u32 {
+                attempts = attempt + 1;
+                let res = self.get_body(&spec.url);
+                // Got an HTTP response (any status) or a non-transport outcome: stop.
+                let transport_failed = res.0.is_none();
+                last = res;
+                if !transport_failed {
+                    break;
+                }
+                if attempt < 2 {
+                    std::thread::sleep(Duration::from_secs(1 << attempt));
+                }
+            }
+            (last.0, last.1, last.2, last.3, last.4, attempts)
+        };
+        let challenged = matches!(status, Some(403) | Some(503)) && is_challenge_page(&body);
         if let Some(s) = status {
             self.throttle.mark_response(&spec.url, s);
-            self.ban_math.lock().expect("banmath lock").observe_status(
+            self.ban_math.write().expect("banmath lock").observe_status(
                 &spec.url,
                 s,
                 challenged,
@@ -212,7 +231,7 @@ impl KrampusClient {
         // Honest bookkeeping: robots_ok=false means robots said no and we
         // fetched anyway (aggressive mode). No theater.
         let robots_ok = robots != RobotsDecision::Disallowed;
-        let receipt = Receipt::new(
+        let mut receipt = Receipt::new(
             &spec.id,
             &spec.category,
             &spec.url,
@@ -225,19 +244,34 @@ impl KrampusClient {
             robots_ok,
             &basis_label,
         );
-        FetchResult { receipt, items }
+        receipt.set_attempts(attempts);
+        FetchResult {
+            receipt,
+            items,
+            etag,
+            last_modified,
+        }
     }
 
-    /// GET with a hard body cap. Returns (status, body, error).
+    /// GET with a hard body cap. Returns (status, body, error, etag, last_modified).
     /// Sneak mode: rotating-UA cookie-jar session with challenge retry.
-    fn get_body(&self, url: &str) -> (Option<u16>, Vec<u8>, Option<FetchError>) {
+    fn get_body(
+        &self,
+        url: &str,
+    ) -> (
+        Option<u16>,
+        Vec<u8>,
+        Option<FetchError>,
+        Option<String>,
+        Option<String>,
+    ) {
         if self.sneak {
             return SNEAK.with(|cell| {
                 let mut slot = cell.borrow_mut();
                 let session = slot.get_or_insert_with(|| {
                     SneakSession::new().expect("sneak session builds")
                 });
-                let (status, mut body, challenged) = session.get(url);
+                let (status, mut body, challenged, etag, last_modified) = session.get(url);
                 if body.len() > MAX_BODY_BYTES {
                     body.truncate(MAX_BODY_BYTES);
                 }
@@ -248,14 +282,24 @@ impl KrampusClient {
                 } else {
                     None
                 };
-                (status, body, err)
+                (status, body, err, etag, last_modified)
             });
         }
         let resp = match self.http.get(url).send() {
             Ok(r) => r,
-            Err(e) => return (None, Vec::new(), Some(FetchError::Http(e))),
+            Err(e) => return (None, Vec::new(), Some(FetchError::Http(e)), None, None),
         };
         let status = resp.status().as_u16();
+        let etag = resp
+            .headers()
+            .get(reqwest::header::ETAG)
+            .and_then(|v| v.to_str().ok())
+            .map(str::to_string);
+        let last_modified = resp
+            .headers()
+            .get(reqwest::header::LAST_MODIFIED)
+            .and_then(|v| v.to_str().ok())
+            .map(str::to_string);
         let mut body = Vec::with_capacity(64 * 1024);
         let mut limited = resp.take((MAX_BODY_BYTES + 1) as u64);
         match limited.read_to_end(&mut body) {
@@ -265,13 +309,15 @@ impl KrampusClient {
                     Some(status),
                     body,
                     Some(FetchError::Io(e.to_string())),
+                    etag,
+                    last_modified,
                 )
             }
         }
         if body.len() > MAX_BODY_BYTES {
             body.truncate(MAX_BODY_BYTES);
         }
-        (Some(status), body, None)
+        (Some(status), body, None, etag, last_modified)
     }
 
     /// Dispatch to the right pure parser. No network, no clock.
@@ -281,6 +327,7 @@ impl KrampusClient {
             ParserKind::JsonApi => parse_json_api(&spec.id, body, &spec.fields),
             ParserKind::HtmlList => parse_html_list(&spec.id, body, &spec.selectors),
             ParserKind::Text => parse_text(&spec.id, body),
+            ParserKind::Sitemap => parse_sitemap(&spec.id, body),
         }
     }
 }

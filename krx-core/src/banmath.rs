@@ -33,10 +33,15 @@ pub enum HostSignal {
 
 impl HostSignal {
     pub fn from_status(status: u16, challenge_markers: bool) -> Self {
+        // Challenge check FIRST: a 503 with Cloudflare markers is a challenge
+        // page, not a rate signal. Misclassifying it as RateLimited would
+        // double the ban-math interval for a non-ban event.
+        if challenge_markers && matches!(status, 403 | 503) {
+            return HostSignal::Challenge;
+        }
         match status {
             200..=299 => HostSignal::Success,
             429 | 503 => HostSignal::RateLimited,
-            403 if challenge_markers => HostSignal::Challenge,
             _ => HostSignal::Error,
         }
     }
@@ -195,6 +200,15 @@ mod tests {
         assert_eq!(HostSignal::from_status(403, true), HostSignal::Challenge);
         assert_eq!(HostSignal::from_status(403, false), HostSignal::Error);
         assert_eq!(HostSignal::from_status(500, false), HostSignal::Error);
+    }
+
+    #[test]
+    fn challenge_503_not_rate_limited() {
+        // 503 WITH challenge markers = challenge page, not a ban signal.
+        // Misclassifying doubles the interval for a non-ban event.
+        assert_eq!(HostSignal::from_status(503, true), HostSignal::Challenge);
+        // 503 WITHOUT markers is still a genuine rate/ban signal.
+        assert_eq!(HostSignal::from_status(503, false), HostSignal::RateLimited);
     }
 
     #[test]

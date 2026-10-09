@@ -98,11 +98,30 @@ impl ScraperHealth {
         }
     }
 
-    pub fn re_enable(&mut self, operator: &str) {
+    /// Re-enable a disabled scraper. Fail-closed (RT-A2-002):
+    /// - operator must be non-empty.
+    /// - if KRAMPUS_OPERATORS is set (comma-separated allowlist), the operator
+    ///   must be listed. If unset, any non-empty operator is accepted (the
+    ///   human running the tool is the authority) but the action is logged.
+    /// Returns true if re-enabled, false if refused.
+    pub fn re_enable(&mut self, operator: &str) -> bool {
+        let op = operator.trim();
+        if op.is_empty() {
+            return false;
+        }
+        if let Ok(allowlist) = std::env::var("KRAMPUS_OPERATORS") {
+            let allowed = allowlist.split(',').map(str::trim).any(|a| a == op);
+            if !allowed {
+                eprintln!("krx-health: re_enable refused for unauthorized operator '{op}'");
+                return false;
+            }
+        }
         self.enabled = true;
         self.consecutive_failures = 0;
         self.disabled_at = None;
-        self.disabled_reason = Some(format!("manually re-enabled by {operator}"));
+        self.disabled_reason = Some(format!("manually re-enabled by {op}"));
+        eprintln!("krx-health: {} re-enabled by operator '{op}'", self.scraper_id);
+        true
     }
 }
 
@@ -237,5 +256,17 @@ mod tests {
         assert!(m.alerts.iter().any(|a| a.contains("RECOVERED-BUT-DISABLED")));
         m.health.get_mut("s1").unwrap().re_enable("zackary");
         assert!(m.get("s1").unwrap().enabled);
+    }
+
+    #[test]
+    fn re_enable_rejects_empty_operator() {
+        let mut m = HealthMonitor::new();
+        m.register("s1", "news");
+        let h = m.health.get_mut("s1").unwrap();
+        h.enabled = false;
+        assert!(!h.re_enable(""), "empty operator must be refused");
+        assert!(!h.enabled);
+        assert!(h.re_enable("zackary"));
+        assert!(h.enabled);
     }
 }

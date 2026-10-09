@@ -34,6 +34,10 @@ struct RawSource {
     url: String,
     parser: ParserKind,
     #[serde(default)]
+    selectors: Vec<String>,
+    #[serde(default)]
+    fields: Vec<String>,
+    #[serde(default)]
     access: AccessBasis,
 }
 
@@ -48,8 +52,8 @@ pub fn all_sources() -> Vec<SourceSpec> {
             name: r.name,
             url: r.url,
             parser: r.parser,
-            selectors: Vec::new(),
-            fields: Vec::new(),
+            selectors: r.selectors,
+            fields: r.fields,
             crawl_delay_secs: 0,
             enabled: true,
             access: r.access,

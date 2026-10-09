@@ -142,11 +142,15 @@ pub struct SneakSession {
 
 impl SneakSession {
     pub fn new() -> Result<Self, reqwest::Error> {
-        let http = reqwest::blocking::Client::builder()
+        // Honor the sandbox egress proxy like the main client does, via the
+        // shared helper. Without this, --sneak bypasses the proxy and all
+        // sneak fetches fail in proxied environments (or leak around egress
+        // controls).
+        let builder = reqwest::blocking::Client::builder()
             .timeout(Duration::from_secs(25))
             .connect_timeout(Duration::from_secs(10))
-            .redirect(reqwest::redirect::Policy::limited(5))
-            .build()?;
+            .redirect(reqwest::redirect::Policy::limited(5));
+        let http = crate::with_egress_proxy(builder).build()?;
         Ok(SneakSession {
             http,
             jar: CookieJar::default(),
@@ -156,15 +160,19 @@ impl SneakSession {
         })
     }
 
-    /// GET with challenge handling. Returns (status, body, challenged).
+    /// GET with challenge handling. Returns (status, body, challenged, etag, last_modified).
     /// `challenged` = true when every attempt hit a challenge page —
     /// the caller (ban math) must NOT count this as a rate signal.
-    pub fn get(&mut self, url: &str) -> (Option<u16>, Vec<u8>, bool) {
+    /// ETag/Last-Modified are captured for provenance (conditional requests
+    /// are a future optimization; today we just record them honestly).
+    pub fn get(&mut self, url: &str) -> (Option<u16>, Vec<u8>, bool, Option<String>, Option<String>) {
         let host = url::Url::parse(url)
             .ok()
             .and_then(|u| u.host_str().map(str::to_string))
             .unwrap_or_default();
         let mut challenged = false;
+        let mut etag = None;
+        let mut last_modified = None;
         for attempt in 0..self.max_attempts {
             self.attempts_made += 1;
             if attempt > 0 {
@@ -185,14 +193,24 @@ impl SneakSession {
             };
             self.jar.store(&host, resp.headers());
             let status = resp.status().as_u16();
+            etag = resp
+                .headers()
+                .get(reqwest::header::ETAG)
+                .and_then(|v| v.to_str().ok())
+                .map(str::to_string);
+            last_modified = resp
+                .headers()
+                .get(reqwest::header::LAST_MODIFIED)
+                .and_then(|v| v.to_str().ok())
+                .map(str::to_string);
             let body: Vec<u8> = resp.bytes().map(|b| b.to_vec()).unwrap_or_default();
             if status == 403 && is_challenge_page(&body) {
                 challenged = true;
                 continue; // rotate UA (next attempt); jar keeps planted cookies
             }
-            return (Some(status), body, false);
+            return (Some(status), body, false, etag, last_modified);
         }
-        (None, Vec::new(), challenged)
+        (None, Vec::new(), challenged, etag, last_modified)
     }
 
     pub fn attempts_made(&self) -> u32 {

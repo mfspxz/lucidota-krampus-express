@@ -26,3 +26,26 @@ pub const FRAMEWORK_VERSION: &str = "0.1.0";
 
 /// Honest identification string sent as User-Agent on every request.
 pub const USER_AGENT: &str = "KrampusExpress/0.1 (+https://cutecity.cc)";
+
+/// Apply the sandbox egress proxy to a reqwest client builder, if configured.
+/// reqwest is built with default-features=false (no implicit env-proxy
+/// pickup), so we wire HTTP(S)_PROXY explicitly. Credentials stay in env,
+/// never in code. Shared by the main client and sneak sessions — a session
+/// that bypasses the proxy fails in proxied environments (or leaks around
+/// egress controls).
+pub fn with_egress_proxy(
+    builder: reqwest::blocking::ClientBuilder,
+) -> reqwest::blocking::ClientBuilder {
+    let mut builder = builder;
+    for var in ["https_proxy", "HTTPS_PROXY", "http_proxy", "HTTP_PROXY"] {
+        if let Ok(val) = std::env::var(var) {
+            if !val.is_empty() {
+                if let Ok(proxy) = reqwest::Proxy::all(&val) {
+                    builder = builder.proxy(proxy);
+                }
+                break;
+            }
+        }
+    }
+    builder
+}

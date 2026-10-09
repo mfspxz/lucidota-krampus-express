@@ -163,6 +163,8 @@ mod tests {
             FetchResult {
                 receipt,
                 items: Vec::new(),
+                etag: None,
+                last_modified: None,
             }
         });
         assert_eq!(out.len(), 10);

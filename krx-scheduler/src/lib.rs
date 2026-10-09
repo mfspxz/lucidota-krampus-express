@@ -12,6 +12,7 @@
 use chrono::{DateTime, Duration as ChronoDuration, Utc};
 use krx_core::source::SourceSpec;
 use serde::{Deserialize, Serialize};
+use serde::de::Error as DeError;
 use std::collections::HashMap;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -118,7 +119,29 @@ impl Scheduler {
     }
 
     pub fn from_json(s: &str) -> Result<Self, serde_json::Error> {
-        serde_json::from_str(s)
+        let sched: Self = serde_json::from_str(s)?;
+        // Fail closed on hostile/corrupt state (RT-A2-004):
+        // - interval_secs: 0 => busy-loop hammering the target. Floor at 60s.
+        // - interval_secs huge => effectively never runs. Cap at 7 days.
+        // - next_run far future => silent suppression. Must be within 30 days.
+        // - next_run far past => treat as due now (clamp, don't reject).
+        let now = Utc::now();
+        for (id, st) in &sched.states {
+            if st.interval_secs < 60 || st.interval_secs > 604800 {
+                return Err(DeError::custom(format!(
+                    "scraper {id}: interval_secs {} out of [60, 604800]",
+                    st.interval_secs
+                )));
+            }
+            let max_future = now + ChronoDuration::days(30);
+            if st.next_run > max_future {
+                return Err(DeError::custom(format!(
+                    "scraper {id}: next_run {} more than 30d in future",
+                    st.next_run
+                )));
+            }
+        }
+        Ok(sched)
     }
 
     pub fn len(&self) -> usize {
@@ -171,5 +194,17 @@ mod tests {
         let json = sch.to_json();
         let back = Scheduler::from_json(&json).unwrap();
         assert_eq!(back.len(), 1);
+    }
+
+    #[test]
+    fn rejects_zero_interval() {
+        let json = r#"{"states":{"s":{"scraper_id":"s","interval_secs":0,"next_run":"2026-10-09T00:00:00Z","consecutive_failures":0,"last_success":null,"last_error":null,"runs":0}},"default_interval_secs":60}"#;
+        assert!(Scheduler::from_json(json).is_err(), "interval 0 must be rejected");
+    }
+
+    #[test]
+    fn rejects_far_future_next_run() {
+        let json = r#"{"states":{"s":{"scraper_id":"s","interval_secs":60,"next_run":"2099-01-01T00:00:00Z","consecutive_failures":0,"last_success":null,"last_error":null,"runs":0}},"default_interval_secs":60}"#;
+        assert!(Scheduler::from_json(json).is_err(), "far-future next_run must be rejected");
     }
 }

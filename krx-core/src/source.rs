@@ -18,6 +18,9 @@ pub enum ParserKind {
     HtmlList,
     /// Plain-text / CSV-ish sources.
     Text,
+    /// XML sitemaps (sitemap.xml / sitemap index). Each <loc> becomes an
+    /// item; sitemap-index <loc> entries are included with extra.is_sitemap=true.
+    Sitemap,
 }
 
 impl ParserKind {
@@ -27,6 +30,7 @@ impl ParserKind {
             ParserKind::JsonApi => "json_api",
             ParserKind::HtmlList => "html_list",
             ParserKind::Text => "text",
+            ParserKind::Sitemap => "sitemap",
         }
     }
 }

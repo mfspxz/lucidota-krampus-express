@@ -597,7 +597,13 @@
    "public_api": {
     "terms_url": "https://open-meteo.com/en/terms"
    }
-  }
+  },
+  "fields": [
+   "current.temperature_2m",
+   "",
+   "current.time",
+   "current.weather_code"
+  ]
  },
  {
   "id": "wx-om-newwest",
@@ -609,7 +615,13 @@
    "public_api": {
     "terms_url": "https://open-meteo.com/en/terms"
    }
-  }
+  },
+  "fields": [
+   "current.temperature_2m",
+   "",
+   "current.time",
+   "current.weather_code"
+  ]
  },
  {
   "id": "wx-om-victoria",
@@ -621,7 +633,13 @@
    "public_api": {
     "terms_url": "https://open-meteo.com/en/terms"
    }
-  }
+  },
+  "fields": [
+   "current.temperature_2m",
+   "",
+   "current.time",
+   "current.weather_code"
+  ]
  },
  {
   "id": "wx-om-calgary",
@@ -633,7 +651,13 @@
    "public_api": {
     "terms_url": "https://open-meteo.com/en/terms"
    }
-  }
+  },
+  "fields": [
+   "current.temperature_2m",
+   "",
+   "current.time",
+   "current.weather_code"
+  ]
  },
  {
   "id": "wx-om-toronto",
@@ -645,7 +669,13 @@
    "public_api": {
     "terms_url": "https://open-meteo.com/en/terms"
    }
-  }
+  },
+  "fields": [
+   "current.temperature_2m",
+   "",
+   "current.time",
+   "current.weather_code"
+  ]
  },
  {
   "id": "wx-om-montreal",
@@ -657,7 +687,13 @@
    "public_api": {
     "terms_url": "https://open-meteo.com/en/terms"
    }
-  }
+  },
+  "fields": [
+   "current.temperature_2m",
+   "",
+   "current.time",
+   "current.weather_code"
+  ]
  },
  {
   "id": "wx-om-ottawa",
@@ -669,7 +705,13 @@
    "public_api": {
     "terms_url": "https://open-meteo.com/en/terms"
    }
-  }
+  },
+  "fields": [
+   "current.temperature_2m",
+   "",
+   "current.time",
+   "current.weather_code"
+  ]
  },
  {
   "id": "wx-om-halifax",
@@ -681,7 +723,13 @@
    "public_api": {
     "terms_url": "https://open-meteo.com/en/terms"
    }
-  }
+  },
+  "fields": [
+   "current.temperature_2m",
+   "",
+   "current.time",
+   "current.weather_code"
+  ]
  },
  {
   "id": "wx-om-edmonton",
@@ -693,7 +741,13 @@
    "public_api": {
     "terms_url": "https://open-meteo.com/en/terms"
    }
-  }
+  },
+  "fields": [
+   "current.temperature_2m",
+   "",
+   "current.time",
+   "current.weather_code"
+  ]
  },
  {
   "id": "wx-om-winnipeg",
@@ -705,7 +759,13 @@
    "public_api": {
     "terms_url": "https://open-meteo.com/en/terms"
    }
-  }
+  },
+  "fields": [
+   "current.temperature_2m",
+   "",
+   "current.time",
+   "current.weather_code"
+  ]
  },
  {
   "id": "wx-om-quebec",
@@ -717,7 +777,13 @@
    "public_api": {
     "terms_url": "https://open-meteo.com/en/terms"
    }
-  }
+  },
+  "fields": [
+   "current.temperature_2m",
+   "",
+   "current.time",
+   "current.weather_code"
+  ]
  },
  {
   "id": "wx-om-whitehorse",
@@ -729,7 +795,13 @@
    "public_api": {
     "terms_url": "https://open-meteo.com/en/terms"
    }
-  }
+  },
+  "fields": [
+   "current.temperature_2m",
+   "",
+   "current.time",
+   "current.weather_code"
+  ]
  },
  {
   "id": "leg-eff",

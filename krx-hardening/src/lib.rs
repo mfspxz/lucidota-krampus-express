@@ -67,15 +67,22 @@ impl Default for DefenseLimits {
 }
 
 /// Audit one outgoing request plan. Returns violations (empty = clean).
-/// Anything impersonating a browser or bypassing robots.txt fails here.
-pub fn audit_request(user_agent: &str, bypass_robots: bool) -> Vec<String> {
+/// Anything impersonating a browser or bypassing robots.txt fails here —
+/// UNLESS sneak_mode is true, in which case browser UAs are the explicit
+/// sanctioned purpose (Zack's cloudscraper design). The audit flags
+/// UNEXPECTED spoofing, not the sanctioned sneak mode. (RT-A2-007)
+pub fn audit_request(user_agent: &str, bypass_robots: bool, sneak_mode: bool) -> Vec<String> {
     let mut v = Vec::new();
-    if !user_agent.contains("KrampusExpress") {
-        v.push("user-agent does not identify KrampusExpress".to_string());
-    }
-    for bad in ["Mozilla/5.0", "Chrome/", "Safari/", "AppleWebKit"] {
-        if user_agent.contains(bad) {
-            v.push(format!("user-agent impersonates a browser ({bad})"));
+    // In sneak mode, browser UAs are the sanctioned purpose — don't flag.
+    // Outside sneak mode, any browser impersonation is a violation.
+    if !sneak_mode {
+        if !user_agent.contains("KrampusExpress") {
+            v.push("user-agent does not identify KrampusExpress".to_string());
+        }
+        for bad in ["Mozilla/5.0", "Chrome/", "Safari/", "AppleWebKit"] {
+            if user_agent.contains(bad) {
+                v.push(format!("user-agent impersonates a browser ({bad})"));
+            }
         }
     }
     if bypass_robots {
@@ -95,15 +102,24 @@ mod tests {
         assert_eq!(a, ua_for_host("example.com"));
         // all variants identify
         for ua in IDENTIFIED_UAS {
-            assert!(audit_request(ua, false).is_empty());
+            assert!(audit_request(ua, false, false).is_empty());
         }
     }
 
     #[test]
     fn audit_rejects_browser_spoofing_and_bypass() {
-        let v = audit_request("Mozilla/5.0 (Windows NT 10.0) Chrome/120", false);
+        let v = audit_request("Mozilla/5.0 (Windows NT 10.0) Chrome/120", false, false);
         assert!(v.iter().any(|s| s.contains("impersonates")));
-        let v2 = audit_request(IDENTIFIED_UAS[0], true);
+        let v2 = audit_request(IDENTIFIED_UAS[0], true, false);
         assert!(v2.iter().any(|s| s.contains("robots.txt")));
+    }
+
+    #[test]
+    fn sneak_mode_allows_browser_uas() {
+        // RT-A2-007: sanctioned sneak mode must not trip the spoofing audit.
+        let sneak_ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36";
+        assert!(audit_request(sneak_ua, false, true).is_empty());
+        // But the same UA outside sneak mode is still a violation.
+        assert!(!audit_request(sneak_ua, false, false).is_empty());
     }
 }
