@@ -13,8 +13,10 @@
 //! crashing" constraint, encoded as a constant.
 //!
 //! Politeness is SHARED, not per-worker: all workers fetch through one
-//! client whose politeness state is Arc-guarded, so per-host rate limits,
-//! crawl delays, and 429/503 backoff stay coordinated across threads.
+//! client whose throttle state is Arc-guarded, so per-host ban-math rates
+//! and 429/503 backoff stay coordinated across threads. Default throttle is
+//! AGGRESSIVE (ban math measures the rate); override with
+//! KRAMPUS_THROTTLE=standard|polite or the --throttle flag.
 //! Results return in deterministic worker-index order; dedup and JSONL
 //! appends stay serial in the caller.
 

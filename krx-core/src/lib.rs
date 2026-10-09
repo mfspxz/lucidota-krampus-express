@@ -1,19 +1,24 @@
 //! krx-core — Krampus Express scraper framework core (krx-001).
 //!
-//! Deterministic extraction framework: every fetch emits a signed receipt,
-//! politeness is enforced (robots.txt, per-host rate limits, backoff),
-//! and parsers are pure functions over fetched bytes.
+//! Deterministic extraction framework: every fetch emits a signed receipt.
+//! Throttle is a TUNABLE KNOB, default aggressive (his order 2026-10-08):
+//! ban math (measured AIMD per host) replaces fixed politeness floors,
+//! and sneak-thru sessions replace naive requests against Cloudflare.
 
+pub mod banmath;
 pub mod client;
 pub mod item;
 pub mod politeness;
 pub mod receipt;
+pub mod sneak;
 pub mod source;
 
+pub use banmath::{BanMath, HostSignal};
 pub use client::KrampusClient;
 pub use item::Item;
-pub use politeness::{Politeness, RobotsDecision};
+pub use politeness::{Politeness, RobotsDecision, ThrottleConfig, ThrottleMode};
 pub use receipt::Receipt;
+pub use sneak::SneakSession;
 pub use source::{ParserKind, SourceSpec};
 
 /// Version of the framework; embedded in every receipt for reproducibility.

@@ -1,17 +1,22 @@
-//! KrampusClient: polite HTTP fetch with a receipt per fetch.
+//! KrampusClient: fetch with a receipt per fetch.
 //!
-//! Every fetch goes through the politeness gate first: robots.txt is
-//! consulted (and refreshed on TTL), per-host delays are honored, and a
-//! Disallow is never overridden. The receipt records the outcome.
+//! Throttle is a knob, default AGGRESSIVE (his order 2026-10-08):
+//! no robots.txt fetch, no crawl-delay, no 2s floor in the default mode.
+//! 429/503 backoff stays (ban math needs the signal), and the BanMath
+//! AIMD controller measures the real per-host rate instead of guessing.
+//! Sneak mode swaps the plain client for rotating-UA cookie-jar sessions
+//! with Cloudflare-challenge retry (his cloudscraper design, ported).
 
+use crate::banmath::BanMath;
 use crate::item::{parse_feed, parse_html_list, parse_json_api, Item};
-use crate::politeness::{Politeness, RobotsDecision};
+use crate::politeness::{Politeness, RobotsDecision, ThrottleConfig};
 use crate::receipt::Receipt;
+use crate::sneak::{is_challenge_page, SneakSession};
 use crate::source::{AccessBasis, ParserKind, SourceSpec};
 use crate::{FRAMEWORK_VERSION, USER_AGENT};
 use chrono::Utc;
 use std::io::Read;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 /// Hard cap on response body size: 2 MiB. Anything larger is truncated and
@@ -35,50 +40,88 @@ pub struct FetchResult {
     pub items: Vec<Item>,
 }
 
+thread_local! {
+    /// One sneak session per worker thread (SneakSession is !Sync).
+    static SNEAK: std::cell::RefCell<Option<SneakSession>> = std::cell::RefCell::new(None);
+}
+
 pub struct KrampusClient {
     http: reqwest::blocking::Client,
-    politeness: Arc<Politeness>,
+    throttle: Arc<Politeness>,
+    ban_math: Arc<Mutex<BanMath>>,
+    sneak: bool,
+}
+
+fn build_http(user_agent: &str) -> Result<reqwest::blocking::Client, reqwest::Error> {
+    // Honor the sandbox egress proxy like curl/python do: reqwest is built
+    // with default-features=false (no implicit env-proxy pickup), so we
+    // wire HTTP(S)_PROXY explicitly. Credentials stay in env, never in code.
+    let mut builder = reqwest::blocking::Client::builder()
+        .user_agent(user_agent)
+        .timeout(Duration::from_secs(25))
+        .connect_timeout(Duration::from_secs(10))
+        .redirect(reqwest::redirect::Policy::limited(5));
+    for var in ["https_proxy", "HTTPS_PROXY", "http_proxy", "HTTP_PROXY"] {
+        if let Ok(val) = std::env::var(var) {
+            if !val.is_empty() {
+                if let Ok(proxy) = reqwest::Proxy::all(&val) {
+                    builder = builder.proxy(proxy);
+                }
+                break;
+            }
+        }
+    }
+    builder.build()
 }
 
 impl KrampusClient {
+    /// Default = aggressive throttle (his order), ban math on, sneak off.
+    /// Throttle mode honors KRAMPUS_THROTTLE / KRAMPUS_MIN_DELAY_MS env.
     pub fn new() -> Result<Self, reqwest::Error> {
-        // Honor the sandbox egress proxy like curl/python do: reqwest is built
-        // with default-features=false (no implicit env-proxy pickup), so we
-        // wire HTTP(S)_PROXY explicitly. Credentials stay in env, never in code.
-        let mut builder = reqwest::blocking::Client::builder()
-            .user_agent(USER_AGENT)
-            .timeout(Duration::from_secs(25))
-            .connect_timeout(Duration::from_secs(10))
-            .redirect(reqwest::redirect::Policy::limited(5));
-        for var in ["https_proxy", "HTTPS_PROXY", "http_proxy", "HTTP_PROXY"] {
-            if let Ok(val) = std::env::var(var) {
-                if !val.is_empty() {
-                    if let Ok(proxy) = reqwest::Proxy::all(&val) {
-                        builder = builder.proxy(proxy);
-                    }
-                    break;
-                }
-            }
-        }
-        let http = builder.build()?;
+        Self::with_throttle(ThrottleConfig::from_env())
+    }
+
+    pub fn with_throttle(config: ThrottleConfig) -> Result<Self, reqwest::Error> {
         Ok(KrampusClient {
-            http,
-            politeness: Arc::new(Politeness::new()),
+            http: build_http(USER_AGENT)?,
+            throttle: Arc::new(Politeness::with_config(config)),
+            ban_math: Arc::new(Mutex::new(BanMath::new())),
+            sneak: false,
         })
     }
 
+    /// Enable sneak-thru sessions (rotating UA + cookie jar + challenge retry).
+    /// His cloudscraper design, ported: `cloudscraper.create_scraper()`.
+    pub fn sneak(mut self) -> Self {
+        self.sneak = true;
+        self
+    }
+
+    pub fn throttle(&self) -> Arc<Politeness> {
+        Arc::clone(&self.throttle)
+    }
+
+    /// Back-compat alias.
     pub fn politeness(&self) -> Arc<Politeness> {
-        Arc::clone(&self.politeness)
+        self.throttle()
+    }
+
+    pub fn ban_math(&self) -> Arc<Mutex<BanMath>> {
+        Arc::clone(&self.ban_math)
     }
 
     /// Fetch robots.txt for the URL's host if due, then return the decision.
+    /// Skipped entirely in aggressive mode (fetching then ignoring is theater).
     fn ensure_robots(&self, url: &str) -> RobotsDecision {
+        if !self.throttle.config.fetch_robots {
+            return RobotsDecision::UnknownAllow;
+        }
         let host = match url::Url::parse(url).ok().and_then(|u| u.host_str().map(str::to_string)) {
             Some(h) => h.to_ascii_lowercase(),
             None => return RobotsDecision::UnknownAllow,
         };
-        if !self.politeness.needs_robots_refresh(&host) {
-            let (d, _) = self.politeness.check(url);
+        if !self.throttle.needs_robots_refresh(&host) {
+            let (d, _) = self.throttle.check(url);
             return d;
         }
         let robots_url = format!("https://{host}/robots.txt");
@@ -90,20 +133,21 @@ impl KrampusClient {
         {
             Ok(resp) if resp.status().is_success() => {
                 let body = resp.text().unwrap_or_default();
-                self.politeness.set_robots(&host, &body);
+                self.throttle.set_robots(&host, &body);
             }
-            _ => self.politeness.robots_fetch_failed(&host),
+            _ => self.throttle.robots_fetch_failed(&host),
         }
-        let (d, _) = self.politeness.check(url);
+        let (d, _) = self.throttle.check(url);
         d
     }
 
-    /// Fetch one source end-to-end: politeness gate, HTTP, parse, receipt.
+    /// Fetch one source end-to-end: throttle gate, HTTP, parse, receipt.
     ///
-    /// Access basis: `Web` sources go through the robots.txt gate (a Disallow
-    /// is never overridden). `PublicApi` sources skip the robots.txt fetch —
-    /// the provider's published API terms are the governing permission —
-    /// but keep per-host rate limits, backoff, body caps, and honest UA.
+    /// Access basis: `Web` sources go through the throttle gate. In
+    /// Standard/Polite modes a Disallow blocks; in Aggressive mode it is
+    /// recorded on the receipt (robots_ok=false) but does not block.
+    /// `PublicApi` sources skip the robots gate — the provider's published
+    /// API terms are the governing permission — but keep rate control.
     pub fn fetch(&self, spec: &SourceSpec) -> FetchResult {
         let started = Instant::now();
         let fetched_at = Utc::now();
@@ -113,9 +157,16 @@ impl KrampusClient {
             AccessBasis::PublicApi { .. } => (RobotsDecision::Allowed, true),
             AccessBasis::Web => {
                 let robots = self.ensure_robots(&spec.url);
-                let (decision, wait) = self.politeness.check(&spec.url);
+                let (decision, throttle_wait) = self.throttle.check(&spec.url);
+                let ban_wait = self
+                    .ban_math
+                    .lock()
+                    .expect("banmath lock")
+                    .suggested_delay(&spec.url);
                 let allowed = matches!(decision, RobotsDecision::Allowed | RobotsDecision::UnknownAllow)
-                    && robots != RobotsDecision::Disallowed;
+                    && (robots != RobotsDecision::Disallowed
+                        || !self.throttle.config.respect_robots);
+                let wait = throttle_wait.max(ban_wait);
                 if allowed && !wait.is_zero() {
                     std::thread::sleep(wait);
                 }
@@ -142,16 +193,24 @@ impl KrampusClient {
                 items: Vec::new(),
             };
         }
-        self.politeness.mark_request(&spec.url);
+        self.throttle.mark_request(&spec.url);
 
         let (status, body, err) = self.get_body(&spec.url);
+        let challenged = status == Some(403) && is_challenge_page(&body);
         if let Some(s) = status {
-            self.politeness.mark_response(&spec.url, s);
+            self.throttle.mark_response(&spec.url, s);
+            self.ban_math.lock().expect("banmath lock").observe_status(
+                &spec.url,
+                s,
+                challenged,
+            );
         }
         let items = match (&err, status) {
             (None, Some(s)) if (200..300).contains(&s) => self.parse(spec, &body),
             _ => Vec::new(),
         };
+        // Honest bookkeeping: robots_ok=false means robots said no and we
+        // fetched anyway (aggressive mode). No theater.
         let robots_ok = robots != RobotsDecision::Disallowed;
         let receipt = Receipt::new(
             &spec.id,
@@ -170,7 +229,28 @@ impl KrampusClient {
     }
 
     /// GET with a hard body cap. Returns (status, body, error).
+    /// Sneak mode: rotating-UA cookie-jar session with challenge retry.
     fn get_body(&self, url: &str) -> (Option<u16>, Vec<u8>, Option<FetchError>) {
+        if self.sneak {
+            return SNEAK.with(|cell| {
+                let mut slot = cell.borrow_mut();
+                let session = slot.get_or_insert_with(|| {
+                    SneakSession::new().expect("sneak session builds")
+                });
+                let (status, mut body, challenged) = session.get(url);
+                if body.len() > MAX_BODY_BYTES {
+                    body.truncate(MAX_BODY_BYTES);
+                }
+                let err = if challenged {
+                    Some(FetchError::Io("cloudflare challenge on all attempts".to_string()))
+                } else if status.is_none() {
+                    Some(FetchError::Io("sneak session: all attempts failed".to_string()))
+                } else {
+                    None
+                };
+                (status, body, err)
+            });
+        }
         let resp = match self.http.get(url).send() {
             Ok(r) => r,
             Err(e) => return (None, Vec::new(), Some(FetchError::Http(e))),
@@ -239,5 +319,27 @@ mod tests {
         assert!(USER_AGENT.contains("KrampusExpress"));
         assert!(USER_AGENT.contains("cutecity.cc"));
         let _c = KrampusClient::new().expect("builds");
+    }
+
+    #[test]
+    fn default_client_is_aggressive() {
+        std::env::remove_var("KRAMPUS_THROTTLE");
+        let c = KrampusClient::new().expect("builds");
+        assert_eq!(c.throttle.config.mode, crate::politeness::ThrottleMode::Aggressive);
+        assert!(!c.throttle.config.fetch_robots);
+    }
+
+    #[test]
+    fn sneak_builder_enables_sneak() {
+        let c = KrampusClient::new().expect("builds").sneak();
+        assert!(c.sneak);
+    }
+
+    #[test]
+    fn with_throttle_polite_restores_old_behavior() {
+        let c =
+            KrampusClient::with_throttle(ThrottleConfig::polite()).expect("builds");
+        assert!(c.throttle.config.fetch_robots);
+        assert!(c.throttle.config.respect_robots);
     }
 }

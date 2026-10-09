@@ -1,11 +1,15 @@
-//! Politeness: robots.txt compliance, per-host rate limiting, backoff.
+//! Throttle: per-host request gating with a tunable knob.
 //!
-//! Rules (non-negotiable):
-//! - robots.txt is fetched per host and cached for 24h. A Disallow on the
-//!   path means we do NOT fetch. No exceptions, no bypass flag.
-//! - Minimum 2s between requests to the same host (crawl-delay wins if larger).
-//! - 429 / 503 responses trigger exponential backoff per host (cap 10 min).
-//! - All state is in-memory and host-scoped. No global lock contention.
+//! Zack's veto (2026-10-08): the polite defaults were his vetoed design.
+//! Throttle is now a KNOB, default AGGRESSIVE:
+//!
+//! - Aggressive (default): no robots.txt fetch, no crawl-delay, no 2s floor.
+//!   Disallow is ignored. 429/503 still feed the ban-math controller —
+//!   getting banned is a measurement problem, not a politeness problem.
+//! - Standard: robots.txt honored, crawl-delay honored, 250ms floor.
+//! - Polite: the old behavior — robots.txt enforced, 2s floor.
+//!
+//! Override: KRAMPUS_THROTTLE=aggressive|standard|polite, KRAMPUS_MIN_DELAY_MS=<n>.
 
 use std::collections::HashMap;
 use std::sync::Mutex;
@@ -18,9 +22,10 @@ const ROBOT_NAMES: [&str; 2] = ["krampusexpress", "*"];
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RobotsDecision {
     Allowed,
-    /// Explicitly disallowed by robots.txt — never fetch.
+    /// Explicitly disallowed by robots.txt. In Aggressive mode this is
+    /// recorded on the receipt but does NOT block the fetch.
     Disallowed,
-    /// robots.txt missing/unparseable — default allow with conservative delay.
+    /// robots.txt missing/unparseable — default allow.
     UnknownAllow,
 }
 
@@ -134,6 +139,102 @@ impl RobotRules {
     }
 }
 
+/// Throttle mode: the knob. Default is Aggressive (his order).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ThrottleMode {
+    /// No robots fetch, no crawl-delay, no floor. Disallow ignored (recorded
+    /// on the receipt). 429/503 backoff still active — ban math's domain.
+    Aggressive,
+    /// robots.txt honored, crawl-delay honored, 250ms floor.
+    Standard,
+    /// Old behavior: robots.txt enforced, 2s floor.
+    Polite,
+}
+
+impl ThrottleMode {
+    pub fn from_env() -> Self {
+        match std::env::var("KRAMPUS_THROTTLE")
+            .unwrap_or_default()
+            .to_ascii_lowercase()
+            .as_str()
+        {
+            "polite" => ThrottleMode::Polite,
+            "standard" => ThrottleMode::Standard,
+            _ => ThrottleMode::Aggressive,
+        }
+    }
+}
+
+/// Tunable throttle configuration.
+#[derive(Debug, Clone)]
+pub struct ThrottleConfig {
+    pub mode: ThrottleMode,
+    /// Floor between requests to the same host (before ban-math adjustment).
+    pub min_delay: Duration,
+    /// Honor robots.txt Disallow as a block (Standard/Polite) or ignore it (Aggressive).
+    pub respect_robots: bool,
+    /// Honor crawl-delay from robots.txt (Standard/Polite only).
+    pub respect_crawl_delay: bool,
+    /// Fetch robots.txt at all (Aggressive skips it — fetching then ignoring is theater).
+    pub fetch_robots: bool,
+    /// Cap for 429/503 exponential backoff.
+    pub backoff_cap: Duration,
+}
+
+impl ThrottleConfig {
+    pub fn aggressive() -> Self {
+        let min_delay = std::env::var("KRAMPUS_MIN_DELAY_MS")
+            .ok()
+            .and_then(|v| v.parse::<u64>().ok())
+            .map(Duration::from_millis)
+            .unwrap_or(Duration::ZERO);
+        ThrottleConfig {
+            mode: ThrottleMode::Aggressive,
+            min_delay,
+            respect_robots: false,
+            respect_crawl_delay: false,
+            fetch_robots: false,
+            backoff_cap: Duration::from_secs(600),
+        }
+    }
+
+    pub fn standard() -> Self {
+        ThrottleConfig {
+            mode: ThrottleMode::Standard,
+            min_delay: Duration::from_millis(250),
+            respect_robots: true,
+            respect_crawl_delay: true,
+            fetch_robots: true,
+            backoff_cap: Duration::from_secs(600),
+        }
+    }
+
+    pub fn polite() -> Self {
+        ThrottleConfig {
+            mode: ThrottleMode::Polite,
+            min_delay: Duration::from_secs(2),
+            respect_robots: true,
+            respect_crawl_delay: true,
+            fetch_robots: true,
+            backoff_cap: Duration::from_secs(600),
+        }
+    }
+
+    pub fn from_env() -> Self {
+        match ThrottleMode::from_env() {
+            ThrottleMode::Polite => Self::polite(),
+            ThrottleMode::Standard => Self::standard(),
+            ThrottleMode::Aggressive => Self::aggressive(),
+        }
+    }
+}
+
+impl Default for ThrottleConfig {
+    fn default() -> Self {
+        Self::aggressive()
+    }
+}
+
 #[derive(Debug)]
 struct HostState {
     rules: Option<RobotRules>,
@@ -155,20 +256,31 @@ impl Default for HostState {
     }
 }
 
-/// Enforces politeness across all scrapers sharing one client.
+/// Enforces the throttle across all scrapers sharing one client.
+/// Default = aggressive. The knob is ThrottleConfig.
 pub struct Politeness {
     inner: Mutex<HashMap<String, HostState>>,
-    pub min_delay: Duration,
+    pub config: ThrottleConfig,
     pub robots_ttl: Duration,
 }
 
 impl Politeness {
+    /// Default = aggressive (his order). Use with_config for other modes.
     pub fn new() -> Self {
+        Self::with_config(ThrottleConfig::from_env())
+    }
+
+    pub fn with_config(config: ThrottleConfig) -> Self {
         Politeness {
             inner: Mutex::new(HashMap::new()),
-            min_delay: Duration::from_secs(2),
+            config,
             robots_ttl: Duration::from_secs(24 * 3600),
         }
+    }
+
+    /// Back-compat: the old 2s-floor constructor. Prefer with_config.
+    pub fn polite_default() -> Self {
+        Self::with_config(ThrottleConfig::polite())
     }
 
     fn host_of(url: &str) -> Option<String> {
@@ -193,6 +305,9 @@ impl Politeness {
 
     /// Should we fetch this URL right now? Returns the decision and how long
     /// to wait first (Duration::ZERO = go now).
+    ///
+    /// In Aggressive mode Disallow is downgraded to Allowed (the receipt
+    /// still records robots_ok=false — honest bookkeeping, no theater).
     pub fn check(&self, url: &str) -> (RobotsDecision, Duration) {
         let Some(host) = Self::host_of(url) else {
             return (RobotsDecision::UnknownAllow, Duration::ZERO);
@@ -210,11 +325,15 @@ impl Politeness {
         let mut m = self.inner.lock().expect("politeness lock");
         let st = m.entry(host).or_default();
 
-        let decision = match &st.rules {
+        let mut decision = match &st.rules {
             Some(r) => r.check(&path),
             None => RobotsDecision::UnknownAllow,
         };
-        if decision == RobotsDecision::Disallowed {
+        if decision == RobotsDecision::Disallowed && !self.config.respect_robots {
+            decision = RobotsDecision::Allowed; // his veto: recorded, not blocking
+        }
+        let blocked = decision == RobotsDecision::Disallowed;
+        if blocked {
             return (decision, Duration::ZERO);
         }
 
@@ -225,12 +344,16 @@ impl Politeness {
                 wait = until - now;
             }
         }
-        let delay = st
-            .rules
-            .as_ref()
-            .map(|r| Duration::from_secs(r.crawl_delay_secs))
-            .unwrap_or(self.min_delay)
-            .max(self.min_delay);
+        let mut delay = self.config.min_delay;
+        if self.config.respect_crawl_delay {
+            if let Some(cd) = st
+                .rules
+                .as_ref()
+                .map(|r| Duration::from_secs(r.crawl_delay_secs))
+            {
+                delay = delay.max(cd);
+            }
+        }
         if let Some(last) = st.last_request {
             let elapsed = now.duration_since(last);
             if elapsed < delay {
@@ -249,6 +372,7 @@ impl Politeness {
     }
 
     /// Called after a response: success resets backoff, 429/503 escalates.
+    /// Active in ALL modes — ban math needs the signal even when aggressive.
     pub fn mark_response(&self, url: &str, status: u16) {
         let Some(host) = Self::host_of(url) else {
             return;
@@ -256,7 +380,7 @@ impl Politeness {
         let mut m = self.inner.lock().expect("politeness lock");
         let st = m.entry(host).or_default();
         if status == 429 || status == 503 {
-            st.backoff_secs = (st.backoff_secs.max(2) * 2).min(600);
+            st.backoff_secs = (st.backoff_secs.max(2) * 2).min(self.config.backoff_cap.as_secs());
             if st.backoff_secs < 4 {
                 st.backoff_secs = 4;
             }
@@ -268,6 +392,9 @@ impl Politeness {
     }
 
     pub fn needs_robots_refresh(&self, host: &str) -> bool {
+        if !self.config.fetch_robots {
+            return false;
+        }
         let m = self.inner.lock().expect("politeness lock");
         match m.get(host).and_then(|s| s.rules_fetched_at) {
             Some(t) => t.elapsed() > self.robots_ttl,
@@ -287,11 +414,38 @@ mod tests {
     use super::*;
 
     #[test]
-    fn robots_disallow_respected() {
-        let rules = RobotRules::parse("User-agent: *\nDisallow: /private/\nAllow: /private/ok\n");
-        assert_eq!(rules.check("/private/secret"), RobotsDecision::Disallowed);
-        assert_eq!(rules.check("/private/ok"), RobotsDecision::Allowed);
-        assert_eq!(rules.check("/public"), RobotsDecision::Allowed);
+    fn robots_disallow_respected_in_polite_mode() {
+        let p = Politeness::with_config(ThrottleConfig::polite());
+        p.set_robots("example.com", "User-agent: *\nDisallow: /private/\n");
+        let (d, _) = p.check("https://example.com/private/secret");
+        assert_eq!(d, RobotsDecision::Disallowed);
+    }
+
+    #[test]
+    fn robots_disallow_ignored_in_aggressive_mode() {
+        let p = Politeness::with_config(ThrottleConfig::aggressive());
+        p.set_robots("example.com", "User-agent: *\nDisallow: /private/\n");
+        let (d, wait) = p.check("https://example.com/private/secret");
+        assert_eq!(d, RobotsDecision::Allowed);
+        assert_eq!(wait, Duration::ZERO);
+    }
+
+    #[test]
+    fn aggressive_has_no_floor_delay() {
+        let p = Politeness::with_config(ThrottleConfig::aggressive());
+        let url = "https://example.com/feed";
+        p.mark_request(url);
+        let (_, wait) = p.check(url);
+        assert_eq!(wait, Duration::ZERO);
+    }
+
+    #[test]
+    fn polite_keeps_two_second_floor() {
+        let p = Politeness::with_config(ThrottleConfig::polite());
+        let url = "https://example.com/feed";
+        p.mark_request(url);
+        let (_, wait) = p.check(url);
+        assert!(wait > Duration::from_secs(1));
     }
 
     #[test]
@@ -304,14 +458,31 @@ mod tests {
     }
 
     #[test]
-    fn backoff_escalates_and_resets() {
-        let p = Politeness::new();
-        let url = "https://example.com/feed";
-        p.mark_response(url, 429);
-        let (_, wait) = p.check(url);
-        assert!(wait > Duration::ZERO);
-        p.mark_response(url, 200);
-        let (_, wait2) = p.check(url);
-        assert_eq!(wait2, Duration::ZERO);
+    fn backoff_escalates_and_resets_in_all_modes() {
+        for cfg in [
+            ThrottleConfig::aggressive(),
+            ThrottleConfig::standard(),
+            ThrottleConfig::polite(),
+        ] {
+            let p = Politeness::with_config(cfg);
+            let url = "https://example.com/feed";
+            p.mark_response(url, 429);
+            let (_, wait) = p.check(url);
+            assert!(wait > Duration::ZERO);
+            p.mark_response(url, 200);
+            let (_, wait2) = p.check(url);
+            // backoff cleared: wait is at most the mode floor, never the 4s+ backoff
+            assert!(wait2 < Duration::from_secs(4), "backoff not cleared");
+        }
+    }
+
+    #[test]
+    fn env_selects_mode() {
+        std::env::set_var("KRAMPUS_THROTTLE", "polite");
+        assert_eq!(ThrottleMode::from_env(), ThrottleMode::Polite);
+        std::env::set_var("KRAMPUS_THROTTLE", "standard");
+        assert_eq!(ThrottleMode::from_env(), ThrottleMode::Standard);
+        std::env::remove_var("KRAMPUS_THROTTLE");
+        assert_eq!(ThrottleMode::from_env(), ThrottleMode::Aggressive);
     }
 }

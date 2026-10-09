@@ -1,9 +1,12 @@
 //! krx-run: run the scraper fleet.
 //!
 //! Usage: krx-run [--batch <category>] [--out <dir>] [--workers <n>]
+//!                [--throttle aggressive|standard|polite] [--sneak]
 //!
-//! Fetches every enabled scraper through the polite client (parallel
-//! worker pool, RAM-grounded sizing), writes:
+//! Throttle defaults to AGGRESSIVE (his order 2026-10-08): ban math measures
+//! the per-host rate, sneak-thru sessions rotate UA + retry challenges.
+//! Fetches every enabled scraper through the client (parallel worker pool,
+//! RAM-grounded sizing), writes:
 //! - receipts.jsonl   (one receipt per fetch)
 //! - items.jsonl      (deduped items)
 //! - provenance.jsonl (item -> receipt linkage)
@@ -29,6 +32,8 @@ fn main() {
     let mut batch: Option<String> = None;
     let mut out = PathBuf::from("out");
     let mut workers_arg: Option<usize> = None;
+    let mut throttle_arg: Option<String> = None;
+    let mut sneak = false;
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
@@ -43,6 +48,14 @@ fn main() {
             "--workers" => {
                 workers_arg = Some(args[i + 1].parse().expect("--workers <n>"));
                 i += 2;
+            }
+            "--throttle" => {
+                throttle_arg = Some(args[i + 1].clone());
+                i += 2;
+            }
+            "--sneak" => {
+                sneak = true;
+                i += 1;
             }
             _ => i += 1,
         }
@@ -69,7 +82,16 @@ fn main() {
         None => println!("workers={n_workers} (RAM unreadable, explicit or fallback)"),
     }
 
-    let client = Arc::new(KrampusClient::new().expect("client"));
+    if let Some(t) = throttle_arg {
+        std::env::set_var("KRAMPUS_THROTTLE", t);
+    }
+    let mut client = KrampusClient::new().expect("client");
+    if sneak {
+        client = client.sneak();
+        println!("sneak-thru: ON (rotating UA + cookie jar + challenge retry)");
+    }
+    println!("throttle: {:?}", client.throttle().config.mode);
+    let client = Arc::new(client);
     let results = krx_scrapers::workers::run_parallel(enabled, n_workers, move |spec| {
         client.fetch(spec)
     });
