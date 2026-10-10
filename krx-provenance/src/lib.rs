@@ -5,6 +5,12 @@
 //! deterministic normalization pipeline (named steps + version) that turned
 //! raw bytes into the canonical item. Re-running the pipeline on the same
 //! bytes must yield the same item — that is the reproducibility contract.
+//!
+//! HONEST BOUND (R-8, 2026-10-10): these records are UNSIGNED. `content_hash`
+//! and `verify_identity()` bind the item to the bytes the pipeline consumed;
+//! they do NOT authenticate the producer. Anyone holding the bytes can mint
+//! an identical record — verification power = reproducibility, not
+//! provenance-authentication. No signature is claimed and none exists.
 
 use chrono::{DateTime, Utc};
 use krx_core::item::Item;
