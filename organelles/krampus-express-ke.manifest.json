@@ -1,0 +1,86 @@
+{
+  "authority": {
+    "declared_valence": "proven",
+    "granted_capabilities": [],
+    "mutation_class": "read_only",
+    "required_capability": null
+  },
+  "codon": "ke",
+  "contracts": [
+    {
+      "description": "True if the item is NEW (first time seen); false = duplicate",
+      "input_schema": {
+        "properties": {
+          "item": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "type": "object"
+      },
+      "mutation_class": "write",
+      "op": "dedup_check",
+      "required_capability": "ke.write"
+    },
+    {
+      "description": "Seen-set size",
+      "input_schema": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "op": "dedup_len"
+    },
+    {
+      "description": "Seal a run manifest over stage receipts",
+      "input_schema": {
+        "properties": {
+          "receipts": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "run_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "receipts"
+        ],
+        "type": "object"
+      },
+      "op": "seal_run"
+    },
+    {
+      "description": "Verify a sealed run manifest's hash chain",
+      "input_schema": {
+        "properties": {
+          "manifest": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "manifest"
+        ],
+        "type": "object"
+      },
+      "op": "verify_run"
+    }
+  ],
+  "description": "ETL evidence: content-addressed dedup filter + sealed run manifests",
+  "name": "krx-etl",
+  "receipt_policy": {
+    "algorithm": "sha256",
+    "chain": true,
+    "content_addressed": true
+  },
+  "schema_version": "1",
+  "transports": [
+    "native"
+  ],
+  "version": "0.1.0"
+}

@@ -6,6 +6,10 @@ edition = "2021"
 [dependencies]
 krx-core = { path = "../krx-core" }
 krx-provenance = { path = "../krx-provenance" }
+krx-scrapers = { path = "../krx-scrapers" }
+krx-scheduler = { path = "../krx-scheduler" }
+krx-dedup = { path = "../krx-dedup" }
+krx-etl = { path = "../krx-etl" }
 organelle-host = { path = "../../organelles/crates/organelle-host" }
 organelle-manifest = { path = "../../organelles/crates/organelle-manifest" }
 serde = { workspace = true }

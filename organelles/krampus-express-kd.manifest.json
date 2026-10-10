@@ -1,0 +1,89 @@
+{
+  "authority": {
+    "declared_valence": "candidate",
+    "granted_capabilities": [],
+    "mutation_class": "read_only",
+    "required_capability": null
+  },
+  "codon": "kd",
+  "contracts": [
+    {
+      "description": "Scraper ids due at now_ms (default: real time), deterministic order",
+      "input_schema": {
+        "properties": {
+          "now_ms": {
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "op": "due"
+    },
+    {
+      "description": "One scraper's scheduling state",
+      "input_schema": {
+        "properties": {
+          "scraper_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scraper_id"
+        ],
+        "type": "object"
+      },
+      "op": "state"
+    },
+    {
+      "description": "Record a successful run (resets backoff)",
+      "input_schema": {
+        "properties": {
+          "scraper_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scraper_id"
+        ],
+        "type": "object"
+      },
+      "mutation_class": "write",
+      "op": "record_success",
+      "required_capability": "kd.write"
+    },
+    {
+      "description": "Record a failed run (exponential backoff)",
+      "input_schema": {
+        "properties": {
+          "err": {
+            "type": "string"
+          },
+          "scraper_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scraper_id",
+          "err"
+        ],
+        "type": "object"
+      },
+      "mutation_class": "write",
+      "op": "record_failure",
+      "required_capability": "kd.write"
+    }
+  ],
+  "description": "Polite dispatch scheduling: due sets, backoff, per-scraper state",
+  "name": "krx-schedule",
+  "receipt_policy": {
+    "algorithm": "sha256",
+    "chain": true,
+    "content_addressed": true
+  },
+  "schema_version": "1",
+  "transports": [
+    "native"
+  ],
+  "version": "0.1.0"
+}

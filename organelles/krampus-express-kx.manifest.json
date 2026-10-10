@@ -1,0 +1,93 @@
+{
+  "authority": {
+    "declared_valence": "candidate",
+    "granted_capabilities": [],
+    "mutation_class": "read_only",
+    "required_capability": null
+  },
+  "codon": "kx",
+  "contracts": [
+    {
+      "description": "Parse RSS/Atom bytes into items",
+      "input_schema": {
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "scraper_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scraper_id",
+          "body"
+        ],
+        "type": "object"
+      },
+      "op": "extract_feed"
+    },
+    {
+      "description": "Parse JSON API body into items",
+      "input_schema": {
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "scraper_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scraper_id",
+          "body"
+        ],
+        "type": "object"
+      },
+      "op": "extract_json"
+    },
+    {
+      "description": "Parse HTML list with CSS selectors into items",
+      "input_schema": {
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "scraper_id": {
+            "type": "string"
+          },
+          "selectors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "scraper_id",
+          "body",
+          "selectors"
+        ],
+        "type": "object"
+      },
+      "op": "extract_html"
+    }
+  ],
+  "description": "Pure feed/JSON/HTML extraction (Krampus Express krx-22)",
+  "name": "krx-extract",
+  "receipt_policy": {
+    "algorithm": "sha256",
+    "chain": true,
+    "content_addressed": true
+  },
+  "schema_version": "1",
+  "transports": [
+    "native"
+  ],
+  "version": "0.1.0"
+}

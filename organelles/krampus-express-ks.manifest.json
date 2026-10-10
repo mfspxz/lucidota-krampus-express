@@ -1,0 +1,56 @@
+{
+  "authority": {
+    "declared_valence": "candidate",
+    "granted_capabilities": [],
+    "mutation_class": "read_only",
+    "required_capability": null
+  },
+  "codon": "ks",
+  "contracts": [
+    {
+      "description": "All scraper source specs, in table order",
+      "input_schema": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "op": "sources"
+    },
+    {
+      "description": "Source specs for one category batch",
+      "input_schema": {
+        "properties": {
+          "category": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "type": "object"
+      },
+      "op": "batch"
+    },
+    {
+      "description": "Batch id + size summaries",
+      "input_schema": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "op": "batch_summaries"
+    }
+  ],
+  "description": "Scraper fleet registry: 144 embedded sources, category batches",
+  "name": "krx-scrape",
+  "receipt_policy": {
+    "algorithm": "sha256",
+    "chain": true,
+    "content_addressed": true
+  },
+  "schema_version": "1",
+  "transports": [
+    "native"
+  ],
+  "version": "0.1.0"
+}

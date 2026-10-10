@@ -1,0 +1,38 @@
+{
+  "authority": {
+    "declared_valence": "candidate",
+    "granted_capabilities": [],
+    "mutation_class": "read_only",
+    "required_capability": null
+  },
+  "codon": "kn",
+  "contracts": [
+    {
+      "description": "Rebuild an item through the canonical pipeline and verify identity",
+      "input_schema": {
+        "properties": {
+          "item": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "type": "object"
+      },
+      "op": "normalize"
+    }
+  ],
+  "description": "Canonical item normalization + identity verification (Krampus Express krx-22)",
+  "name": "krx-normalize",
+  "receipt_policy": {
+    "algorithm": "sha256",
+    "chain": true,
+    "content_addressed": true
+  },
+  "schema_version": "1",
+  "transports": [
+    "native"
+  ],
+  "version": "0.1.0"
+}
