@@ -13,7 +13,7 @@ Throttle flipped 2026-10-08 per his veto: default AGGRESSIVE, ban math measures 
 | krx-dedup | krx-004 | Content-addressed dedup (cross-scraper collapse), crash-safe JSONL seen-set |
 | krx-scrapers | krx-005..016 | 144 scrapers as embedded data (`data/sources.json`), 12 batches × 12; `krx-run` binary |
 | krx-health | krx-18 | Health monitor: ingests receipts, auto-disables at 5 consecutive failures, tampered receipts rejected, operator re-enable only |
-| krx-hardening | krx-19 | Honest-only hardening: identified UA variants, no browser spoofing, `audit_request()` rejects impersonation/bypass |
+| krx-hardening | krx-19 | Honest-only hardening: identified UA variants, no browser spoofing; `audit_request()` REMOVED 2026-10-10 (R-6: detector with no consumer — see AUDIT-APPLICATION.md) |
 | krx-exchange | krx-20 | `res_scraper` Exchange resource doc + `tools/register_exchange.py` |
 | krx-redteam | krx-21 | 11-case adversarial battery (entity bombs, deep nesting, sibling bombs, binary bodies) — all clean |
 | krx-organelles | krx-22 | `kx` (extract) + `kn` (normalize) native organelles on the organelles-domain host |
@@ -36,8 +36,10 @@ Throttle flipped 2026-10-08 per his veto: default AGGRESSIVE, ban math measures 
 - Override: `KRAMPUS_THROTTLE=aggressive|standard|polite`, `KRAMPUS_MIN_DELAY_MS=<n>`,
   or `krx-run --throttle <mode> --sneak`.
 - 25s timeout, 2MB body cap. $0: cargo + free feeds/APIs only, no keyed services.
-- Note: `krx-hardening::audit_request` still flags browser-spoofing/robots-bypass as
-  findings — its verdicts are informational now that aggressive is the sanctioned default.
+- Note: `krx-hardening::audit_request` was DELETED 2026-10-10 (R-6 brutal-audit):
+  it had no consumer and no enforcement gate — a detector presented as a
+  control. The honest-UA doctrine survives as construction (IDENTIFIED_UAS,
+  honest_headers), not detection.
 
 ## Running the fleet
 
