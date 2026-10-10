@@ -176,6 +176,10 @@ fn poison_sitemap_malformed() -> bool {
 }
 
 #[cfg(test)]
+/// TEST CHARACTER (R-7, 2026-10-10): PROPERTY suite. These tests assert the
+/// adversarial battery's invariants (no panic, no hang, bounded memory on
+/// hostile inputs). Never rewrite an expectation here to match a behavior
+/// change without adversarial sign-off.
 mod tests {
     use super::*;
 
