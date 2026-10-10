@@ -52,7 +52,7 @@ DELETED this pass. `krx-hardening::audit_request` returned violation strings wit
 
 ## 8. R-7
 
-`krx-redteam` `run_battery` is a property suite (adversarial inputs; invariants: no panic, no hang, bounded memory, parser returns empty or partial items, receipt path still works). Inline unit tests are mixed property/change-detection. Policy documented: property expectations must never be rewritten to match behavior changes without adversarial sign-off. Explicit per-module labeling deferred to the second sweep.
+`krx-redteam` `run_battery` is a property suite (adversarial inputs; invariants: no panic, no hang, bounded memory, parser returns empty or partial items, receipt path still works) — the inline test module is labeled PROPERTY as of the second sweep. Inline unit tests elsewhere are mixed property/change-detection. Policy documented: property expectations must never be rewritten to match behavior changes without adversarial sign-off.
 
 ## 9. R-8
 
