@@ -11,6 +11,7 @@ members = [
     "krx-exchange",
     "krx-hardening",
     "krx-health",
+    "krx-etl",
 ]
 
 [workspace.dependencies]

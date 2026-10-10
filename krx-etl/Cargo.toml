@@ -1,0 +1,12 @@
+[package]
+name = "krx-etl"
+version = "0.1.0"
+edition = "2021"
+description = "The dream ETL pipeline: deterministic typed stages (Extract/Transform/Load) with sealed, hash-chained provenance receipts and fail-closed checks."
+
+[dependencies]
+krx-core = { path = "../krx-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
