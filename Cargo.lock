@@ -722,6 +722,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "krx-etl"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "krx-core",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
 name = "krx-exchange"
 version = "0.1.0"
 dependencies = [
