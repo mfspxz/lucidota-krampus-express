@@ -1,3 +1,5 @@
+[Active R&D Lab] — no CI runs on record; active development, expect rough edges.
+
 # Krampus Express — aggressive scraper fleet
 
 Rust-first scraper framework + 144-scraper fleet. Built 2026-10-06 (krx-001..022 slice of master-scaffold).
