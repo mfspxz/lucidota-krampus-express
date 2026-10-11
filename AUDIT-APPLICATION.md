@@ -86,3 +86,14 @@ Commits: `6048759`, `0c29cec`. Tests measured 2026-10-10: `krx-hardening` 1/1 gr
 ## 15. Wont-fix list
 
 RT-A2-001 receipt-forgery residual — needs a keyed-signing lane.
+
+## BRUTAL-AUDIT ROLLOUT ROUND 2 — LANE 1 (2026-10-10)
+
+**Scope:** resolve organelle-host/hmac build collision + CallOk API fallout.
+**Pin strategy:** hmac 0.12.1 estate-wide — see `~/workspace/dogfood/audit/rollout/HMAC-PIN-STRATEGY.md`.
+
+**This repo:**
+- Commit(s): c255127
+- Tests: krx-organelles 9/9
+- Change: Test double NullHost missing P1-added HostRef methods (E0046): added deny-all approve_write_path + approve_egress.
+- Method: mechanical, test-only, zero behavior change. Selective staging; lane WIP (if any) left untouched.
