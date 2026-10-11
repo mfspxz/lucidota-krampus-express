@@ -444,6 +444,7 @@ mod tests {
         fn call_organelle(
             &self,
             _caller_codon: &str,
+            _caller_trace: &str,
             _codon: &str,
             _op: &str,
             _input: Value,
@@ -501,7 +502,7 @@ mod tests {
         let rss = r#"<?xml version="1.0"?><rss version="2.0"><channel><title>t</title><item><title>Hi</title><link>https://e.com/1</link></item></channel></rss>"#;
         let out = host
             .call(&ctx(), "kx", "extract_feed", serde_json::json!({"scraper_id":"s","body":rss}))
-            .expect("host call");
+            .expect("host call").output;
         assert_eq!(out["count"], 1);
         // receipt chain verifies across all five
         assert!(host.verify_chain().is_ok());
@@ -511,9 +512,9 @@ mod tests {
     fn scrape_registry_through_host() {
         let host = organelle_host::Host::new();
         register_all(&host).expect("register");
-        let out = host.call(&ctx(), "ks", "sources", serde_json::json!({})).expect("sources");
+        let out = host.call(&ctx(), "ks", "sources", serde_json::json!({})).expect("sources").output;
         assert!(out["count"].as_u64().unwrap() >= 100);
-        let b = host.call(&ctx(), "ks", "batch_summaries", serde_json::json!({})).expect("batches");
+        let b = host.call(&ctx(), "ks", "batch_summaries", serde_json::json!({})).expect("batches").output;
         assert!(b["batches"].as_array().unwrap().len() > 0);
     }
 
@@ -522,9 +523,9 @@ mod tests {
         let host = organelle_host::Host::new();
         register_all(&host).expect("register");
         let wctx = CallContext::new("test", vec!["kd.write".to_string()]);
-        let d = host.call(&wctx, "kd", "due", serde_json::json!({})).expect("due");
+        let d = host.call(&wctx, "kd", "due", serde_json::json!({})).expect("due").output;
         assert!(d["due"].as_array().unwrap().len() > 0);
-        let st = host.call(&wctx, "kd", "state", serde_json::json!({"scraper_id": "nope"})).expect("state");
+        let st = host.call(&wctx, "kd", "state", serde_json::json!({"scraper_id": "nope"})).expect("state").output;
         assert_eq!(st["found"], false);
     }
 
@@ -534,11 +535,11 @@ mod tests {
         register_all(&host).expect("register");
         let wctx = CallContext::new("test", vec!["ke.write".to_string()]);
         let item = Item::new("s", "T", "https://e.com/a", None, "sum", serde_json::json!({}));
-        let r1 = host.call(&wctx, "ke", "dedup_check", serde_json::json!({"item": item})).expect("dedup1");
+        let r1 = host.call(&wctx, "ke", "dedup_check", serde_json::json!({"item": item})).expect("dedup1").output;
         assert_eq!(r1["is_new"], true);
-        let r2 = host.call(&wctx, "ke", "dedup_check", serde_json::json!({"item": item})).expect("dedup2");
+        let r2 = host.call(&wctx, "ke", "dedup_check", serde_json::json!({"item": item})).expect("dedup2").output;
         assert_eq!(r2["is_new"], false);
-        let l = host.call(&wctx, "ke", "dedup_len", serde_json::json!({})).expect("len");
+        let l = host.call(&wctx, "ke", "dedup_len", serde_json::json!({})).expect("len").output;
         assert_eq!(l["seen"], 1);
     }
 
