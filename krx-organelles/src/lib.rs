@@ -451,6 +451,12 @@ mod tests {
         ) -> Result<Value, OrganelleError> {
             Err(OrganelleError::denied("null host"))
         }
+        fn approve_write_path(&self, _raw: &str) -> Result<std::path::PathBuf, OrganelleError> {
+            Err(OrganelleError::denied("null host"))
+        }
+        fn approve_egress(&self, _url: &str) -> Result<(), OrganelleError> {
+            Err(OrganelleError::denied("null host"))
+        }
     }
 
     fn ctx() -> CallContext {
