@@ -14,3 +14,12 @@ blake2 = { workspace = true }
 digest = { workspace = true }
 url = { workspace = true }
 thiserror = { workspace = true }
+
+# INX-004 (org-025 follow-up, wasm-slice FAIL for krampus-express
+# uuid): uuid reaches this crate transitively via feed-rs and its
+# v4 RNG needs getrandom; on wasm32-unknown-unknown getrandom has
+# no backend unless its "js" feature is on. uuid's "js" feature
+# enables exactly that (getrandom/js + wasm-bindgen). One-liner,
+# wasm32 builds only; native builds are untouched.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+uuid = { version = "1", features = ["js"] }
